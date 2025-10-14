@@ -1,1 +1,125 @@
-<h1>Home page</h1>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">
+      <span class="text-primary">deep</span>prep
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <% if user_signed_in? %>
+          <li class="nav-item">
+            <%= link_to "Dashboard", interviews_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "btn btn-outline-secondary ms-2" %>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to "Sign in", new_user_session_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Sign up", new_user_registration_path, class: "btn btn-primary ms-2" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="py-5 text-center bg-light">
+  <div class="container py-5">
+    <h1 class="display-4 fw-bold mb-3">
+      Prepare Smarter for Your Next Tech Interview
+    </h1>
+    <p class="lead mb-4 text-muted">
+      DeepPrep uses AI to generate role-specific interview questions and helps you master clear, structured answers.
+    </p>
+
+    <% if user_signed_in? %>
+      <%= button_to "Start Interview", interviews_path, method: :post, class: "btn btn-lg btn-primary px-5" %>
+    <% else %>
+      <%= link_to "Sign up to start", new_user_registration_path, class: "btn btn-lg btn-primary px-5" %>
+    <% end %>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="row text-center mb-4">
+      <h2 class="fw-bold">Why DeepPrep?</h2>
+      <p class="text-muted">Designed for engineers who value clarity and deep understanding.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="mb-3 text-primary">
+              <i class="bi bi-lightning-charge-fill fs-1"></i>
+            </div>
+            <h5 class="card-title fw-semibold">Tailored Questions</h5>
+            <p class="card-text text-muted">
+              Paste a job description or company URL — DeepPrep analyzes it and generates contextual interview questions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="mb-3 text-primary">
+              <i class="bi bi-chat-text-fill fs-1"></i>
+            </div>
+            <h5 class="card-title fw-semibold">Answer & Improve</h5>
+            <p class="card-text text-muted">
+              Type your answers directly into the platform and receive instant feedback with improvement tips.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="mb-3 text-primary">
+              <i class="bi bi-graph-up-arrow fs-1"></i>
+            </div>
+            <h5 class="card-title fw-semibold">Track Your Progress</h5>
+            <p class="card-text text-muted">
+              Review past interviews, see your improvement trends, and focus on weak areas over time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="py-5 bg-primary text-white text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Ready to test your skills?</h2>
+    <p class="mb-4">Get personalized practice questions powered by AI and prepare with confidence.</p>
+
+    <% if user_signed_in? %>
+      <%= button_to "Start Interview", interviews_path, method: :post, class: "btn btn-light btn-lg px-4" %>
+    <% else %>
+      <%= link_to "Sign up to start", new_user_registration_path, class: "btn btn-light btn-lg px-4" %>
+    <% end %>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-4 bg-light text-center text-muted border-top">
+  <div class="container small">
+    © <%= Time.current.year %> DeepPrep.ai — Built with Ruby on Rails · Bootstrap 5
+  </div>
+</footer>
