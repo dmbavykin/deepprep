@@ -13,7 +13,7 @@
       <ul class="navbar-nav align-items-center">
         <% if user_signed_in? %>
           <li class="nav-item">
-            <%= link_to "Dashboard", interviews_path, class: "nav-link" %>
+            <%= link_to "Dashboard", 'interviews_path', class: "nav-link" %>
           </li>
           <li class="nav-item">
             <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "btn btn-outline-secondary ms-2" %>
@@ -42,7 +42,7 @@
     </p>
 
     <% if user_signed_in? %>
-      <%= button_to "Start Interview", interviews_path, method: :post, class: "btn btn-lg btn-primary px-5" %>
+      <%= button_to "Start Interview", 'interviews_path', method: :post, class: "btn btn-lg btn-primary px-5" %>
     <% else %>
       <%= link_to "Sign up to start", new_user_registration_path, class: "btn btn-lg btn-primary px-5" %>
     <% end %>
@@ -110,7 +110,7 @@
     <p class="mb-4">Get personalized practice questions powered by AI and prepare with confidence.</p>
 
     <% if user_signed_in? %>
-      <%= button_to "Start Interview", interviews_path, method: :post, class: "btn btn-light btn-lg px-4" %>
+      <%= button_to "Start Interview", 'interviews_path', method: :post, class: "btn btn-light btn-lg px-4" %>
     <% else %>
       <%= link_to "Sign up to start", new_user_registration_path, class: "btn btn-light btn-lg px-4" %>
     <% end %>
@@ -120,6 +120,6 @@
 <!-- Footer -->
 <footer class="py-4 bg-light text-center text-muted border-top">
   <div class="container small">
-    © <%= Time.current.year %> DeepPrep.ai — Built with Ruby on Rails · Bootstrap 5
+    © <%= Time.current.year %> DeepPrep.ai — Built by an engineer for engineers
   </div>
 </footer>
