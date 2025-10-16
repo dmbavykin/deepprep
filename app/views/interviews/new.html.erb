@@ -1,0 +1,111 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h2 class="text-center fw-bold mb-4">Prepare for Your Interview</h2>
+          <p class="text-center text-muted mb-5">
+            Enter the job details below — DeepPrep will analyze the description and generate AI-based interview questions tailored for your role.
+          </p>
+
+          <%= form_for(@interview) do |f| %>
+            <div class="accordion" id="interviewAccordion">
+
+              <!-- Company URL -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingUrl">
+                  <button class="accordion-button" type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseUrl"
+                          aria-expanded="true"
+                          aria-controls="collapseUrl">
+                    Company URL
+                  </button>
+                </h2>
+                <div id="collapseUrl"
+                     class="accordion-collapse collapse show"
+                     aria-labelledby="headingUrl"
+                     data-bs-parent="#interviewAccordion">
+                  <div class="accordion-body">
+                    <%= f.label :company_url, "Company Website", class: "form-label fw-semibold" %>
+                    <%= f.text_field :company_url,
+                                     required: true,
+                                     class: "form-control form-control-lg",
+                                     placeholder: "https://example.com" %>
+                    <small class="text-muted">
+                      DeepPrep will use this to understand the company’s tech focus.
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Role -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingRole">
+                  <button class="accordion-button collapsed" type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseRole"
+                          aria-expanded="false"
+                          aria-controls="collapseRole">
+                    Role
+                  </button>
+                </h2>
+                <div id="collapseRole"
+                     class="accordion-collapse collapse"
+                     aria-labelledby="headingRole"
+                     data-bs-parent="#interviewAccordion">
+                  <div class="accordion-body">
+                    <%= f.label :role, "Job Role", class: "form-label fw-semibold" %>
+                    <%= f.text_field :role,
+                                     required: true,
+                                     class: "form-control form-control-lg",
+                                     placeholder: "e.g. Senior Ruby Developer" %>
+                    <small class="text-muted">
+                      Specify the position you’re preparing for.
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Job Description -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingJD">
+                  <button class="accordion-button collapsed" type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseJD"
+                          aria-expanded="false"
+                          aria-controls="collapseJD">
+                    Job Description
+                  </button>
+                </h2>
+                <div id="collapseJD"
+                     class="accordion-collapse collapse"
+                     aria-labelledby="headingJD"
+                     data-bs-parent="#interviewAccordion">
+                  <div class="accordion-body">
+                    <%= f.label :job_description, "Paste Job Description", class: "form-label fw-semibold" %>
+                    <%= f.text_area :job_description,
+                                    required: true,
+                                    rows: 8,
+                                    class: "form-control form-control-lg",
+                                    placeholder: "Paste the full job description here..." %>
+                    <small class="text-muted">
+                      DeepPrep will analyze this to generate relevant technical and behavioral questions.
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center mt-5">
+              <%= f.submit "Generate AI Questions",
+                           class: "btn btn-primary btn-lg px-5" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

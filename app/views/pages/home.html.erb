@@ -1,35 +1,5 @@
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
-  <div class="container">
-    <a class="navbar-brand fw-bold" href="/">
-      <span class="text-primary">deep</span>prep
-    </a>
-
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-      <ul class="navbar-nav align-items-center">
-        <% if user_signed_in? %>
-          <li class="nav-item">
-            <%= link_to "Dashboard", 'interviews_path', class: "nav-link" %>
-          </li>
-          <li class="nav-item">
-            <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "btn btn-outline-secondary ms-2" %>
-          </li>
-        <% else %>
-          <li class="nav-item">
-            <%= link_to "Sign in", new_user_session_path, class: "nav-link" %>
-          </li>
-          <li class="nav-item">
-            <%= link_to "Sign up", new_user_registration_path, class: "btn btn-primary ms-2" %>
-          </li>
-        <% end %>
-      </ul>
-    </div>
-  </div>
-</nav>
+<%= render partial: 'layouts/navigation' %>
 
 <!-- Hero Section -->
 <section class="py-5 text-center bg-light">
@@ -42,7 +12,7 @@
     </p>
 
     <% if user_signed_in? %>
-      <%= button_to "Start Interview", 'interviews_path', method: :post, class: "btn btn-lg btn-primary px-5" %>
+      <%= link_to "Start Interview", new_interview_path, class: "btn btn-lg btn-primary px-5" %>
     <% else %>
       <%= link_to "Sign up to start", new_user_registration_path, class: "btn btn-lg btn-primary px-5" %>
     <% end %>
@@ -110,7 +80,7 @@
     <p class="mb-4">Get personalized practice questions powered by AI and prepare with confidence.</p>
 
     <% if user_signed_in? %>
-      <%= button_to "Start Interview", 'interviews_path', method: :post, class: "btn btn-light btn-lg px-4" %>
+      <%= link_to "Start Interview", new_interview_path, class: "btn btn-light btn-lg px-4" %>
     <% else %>
       <%= link_to "Sign up to start", new_user_registration_path, class: "btn btn-light btn-lg px-4" %>
     <% end %>

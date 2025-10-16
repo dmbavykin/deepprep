@@ -1,0 +1,38 @@
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">My Interviews</h2>
+    <%= link_to "New Interview", new_interview_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if @interviews.present? %>
+    <div class="d-flex flex-column gap-3">
+      <% @interviews.each do |interview| %>
+        <div class="p-3 border rounded shadow-sm d-flex justify-content-between align-items-center bg-white">
+          <div>
+            <h5 class="mb-1 fw-semibold">
+              <%= link_to (interview.role.presence || "Untitled Role"),
+                          interview_path(interview),
+                          class: "text-decoration-none text-dark" %>
+            </h5>
+            <% if interview.company_url.present? %>
+              <p class="text-muted mb-0 small">
+                <%= link_to URI(interview.company_url).host,
+                            interview.company_url,
+                            target: "_blank",
+                            rel: "noopener",
+                            class: "text-muted text-decoration-none" rescue interview.company_url %>
+              </p>
+            <% end %>
+          </div>
+
+          <%= link_to "View", interview_path(interview), class: "btn btn-sm btn-outline-primary" %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="text-center text-muted py-5">
+      <p class="mb-3">You haven’t created any interviews yet.</p>
+      <%= link_to "Start a new interview", new_interview_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>
