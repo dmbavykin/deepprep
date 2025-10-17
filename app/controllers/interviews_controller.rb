@@ -19,7 +19,7 @@ class InterviewsController < ApplicationController
   end
 
   def show
-    @interview = Interview.find(params[:id])
+    @interview = Interview.includes(:interview_attempts).find(params[:id])
   end
 
   private
