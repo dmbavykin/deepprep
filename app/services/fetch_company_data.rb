@@ -1,10 +1,6 @@
 class FetchCompanyData
-  def initialize(interview)
-    @interview = interview
-  end
-
-  def call
-    response = HTTParty.get(@interview.company_url, headers: { "User-Agent" => "DeepPrepBot/1.0" }, timeout: 10)
+  def self.call(interview)
+    response = HTTParty.get(interview.company_url, headers: { "User-Agent" => "DeepPrepBot/1.0" }, timeout: 10)
     html = Nokogiri::HTML(response.body)
     body = html.at("body")
     body.search("script, style, noscript, iframe, header, footer, nav, form, svg, button, input").remove

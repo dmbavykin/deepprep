@@ -1,0 +1,73 @@
+module Openai
+  class BuildQuestions
+    def initialize(interview)
+      @interview = interview
+    end
+
+    def call
+      result = ::OpenAIClient.chat.completions.create(
+        model: "gpt-5-nano",
+        response_format: { type: "json_object" },
+        messages: messages
+      )
+
+      Rails.logger.info(result)
+      binding.pry
+      json = JSON.parse(result.choices.first.message.content)
+      json["questions"]
+    rescue => e
+      Rails.logger.error("CompanyResearch error: #{e.message}")
+      []
+    end
+
+    private
+
+    attr_reader :interview
+
+    def company_context
+      ::FetchCompanyData.call(interview)
+    end
+
+    def messages
+      [
+        { role: "system", content: system_prompt },
+        { role: "user", content: user_prompt }
+      ]
+    end
+
+    def system_prompt
+      <<~PROMPT
+        You are an expert technical interviewer AI.
+        Your job is to generate clear, relevant, and insightful technical and behavioral interview questions
+        based on company information, role, and job description.
+
+        Output Format Rules:
+        - Return ONLY valid JSON.
+        - JSON structure must be an object with a single key "questions".
+        - "questions" must be an array of exactly 10 objects.
+        - Each object must have the following fields:
+          - "id": number from 1 to 10
+          - "category": one of ["technical", "behavioral", "company_fit"]
+          - "question": the full question text
+          - "difficulty": one of ["easy", "medium", "hard"]
+          - "topic": the main focus area (e.g. "Ruby on Rails", "System Design", "Teamwork")
+        - Do NOT include any commentary or text outside the JSON.
+      PROMPT
+    end
+
+    def user_prompt
+      <<~PROMPT
+        Company Context:
+        #{company_context}
+
+        Role: #{interview.role}
+
+        Job Description:
+        #{interview.job_description}
+
+        Generate 10 questions that would be most relevant for preparing for an interview for this position.
+        Mix technical, behavioral, and company-fit questions.
+      PROMPT
+    end
+  end
+end
