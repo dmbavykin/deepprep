@@ -62,8 +62,9 @@
                   <span class="badge bg-<%=
                     case attempt.state
                     when "completed" then "success"
-                    when "failed" then "danger"
-                    when "generating" then "warning"
+                    when "in_progress" then "primary"
+                    when "ready" then "info"
+                    when "pending" then "warning"
                     else "secondary"
                     end %>">
                     <%= attempt.state.humanize %>
@@ -74,7 +75,7 @@
                 <% if attempt.completed? %>
                   <span class="badge bg-success me-2">Score: <%= attempt.avg_score ? "#{attempt.avg_score.round(1)}%" : "N/A" %></span>
                 <% end %>
-                <%= link_to "View", interview_attempt_path(attempt), class: "btn btn-sm btn-outline-secondary" %>
+                <%= link_to "View", 'interview_attempt_path(attempt)', class: "btn btn-sm btn-outline-secondary" %>
               </div>
             </div>
           <% end %>
