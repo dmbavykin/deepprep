@@ -15,7 +15,7 @@ gem "stimulus-rails"
 gem "cssbundling-rails"
 gem "devise", "~> 4.9"
 gem "openai", "~> 0.32.0"
-gem 'httparty'
+gem "httparty"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -27,7 +27,7 @@ gem "bootsnap", require: false
 gem "thruster", require: false
 
 group :development, :test do
-  gem 'pry-byebug'
+  gem "pry-byebug"
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
 end
@@ -35,4 +35,3 @@ end
 group :development do
   gem "web-console"
 end
-
