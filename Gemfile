@@ -16,6 +16,7 @@ gem "cssbundling-rails"
 gem "devise", "~> 4.9"
 gem "openai", "~> 0.32.0"
 gem "httparty"
+gem "sidekiq", "~> 8.0"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -35,3 +36,4 @@ end
 group :development do
   gem "web-console"
 end
+
