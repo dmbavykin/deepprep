@@ -1,11 +1,11 @@
-class InterviewAttemptsController < ApplicationController
+class PracticeSessionsController < ApplicationController
   before_action :authenticate_user!
 
   def create
     interview = current_user.interviews.find(params[:interview_id])
-    interview_attempt = interview.interview_attempts.build
+    practice_session = interview.practice_sessions.build
 
-    if interview_attempt.save
+    if practice_session.save
       redirect_to interview_path(interview)
     else
       redirect_to interview_path(interview), alert: 'Something went wrong'
@@ -14,6 +14,6 @@ class InterviewAttemptsController < ApplicationController
 
   def show
     @interview = current_user.interviews.find(params[:interview_id])
-    @attempt = @interview.interview_attempts.includes(:interview_questions).find(params[:id])
+    @practice_session = @interview.practice_sessions.includes(:interview_questions).find(params[:id])
   end
 end

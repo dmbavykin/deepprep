@@ -1,4 +1,4 @@
-class InterviewAttempt < ApplicationRecord
+class PracticeSession < ApplicationRecord
   belongs_to :interview
   has_many :interview_questions
 

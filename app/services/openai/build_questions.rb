@@ -1,8 +1,8 @@
 module Openai
   class BuildQuestions
-    def initialize(interview, attempt)
+    def initialize(interview, practice_session)
       @interview = interview
-      @attempt = attempt
+      @practice_session = practice_session
     end
 
     def call
@@ -23,7 +23,7 @@ module Openai
     attr_reader :interview
 
     def track_tokens_usage(response)
-      @attempt.update(
+      @practice_session.update(
         prompt_tokens: response.usage.prompt_tokens, # input tokens
         completion_tokens: response.usage.completion_tokens # outputs tokens
       )

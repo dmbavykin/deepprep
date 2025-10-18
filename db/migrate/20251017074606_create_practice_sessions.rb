@@ -1,6 +1,6 @@
-class CreateInterviewAttempts < ActiveRecord::Migration[8.0]
+class CreatePracticeSessions < ActiveRecord::Migration[8.0]
   def change
-    create_table :interview_attempts do |t|
+    create_table :practice_sessions do |t|
       t.references :interview, null: false, foreign_key: true
       t.integer :state, null: false, default: 0
       t.decimal :score, precision: 5, scale: 2

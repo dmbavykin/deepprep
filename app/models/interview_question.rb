@@ -1,3 +1,3 @@
 class InterviewQuestion < ApplicationRecord
-  belongs_to :interview_attempt
+  belongs_to :practice_session
 end

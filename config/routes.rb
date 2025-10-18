@@ -16,6 +16,6 @@ Rails.application.routes.draw do
   root "pages#home"
 
   resources :interviews do
-    resources :interview_attempts
+    resources :practice_sessions
   end
 end
