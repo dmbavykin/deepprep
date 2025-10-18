@@ -14,6 +14,6 @@ class InterviewAttemptsController < ApplicationController
 
   def show
     @interview = current_user.interviews.find(params[:interview_id])
-    @interview_attempt = @interview.interview_attempts.find(params[:id])
+    @attempt = @interview.interview_attempts.includes(:interview_questions).find(params[:id])
   end
 end

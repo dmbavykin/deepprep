@@ -1,28 +1,33 @@
 module Openai
   class BuildQuestions
-    def initialize(interview)
+    def initialize(interview, attempt)
       @interview = interview
+      @attempt = attempt
     end
 
     def call
-      result = ::OpenAIClient.chat.completions.create(
+      response = ::OpenAIClient.chat.completions.create(
         model: "gpt-5-nano",
         response_format: { type: "json_object" },
         messages: messages
       )
-
-      Rails.logger.info(result)
-      binding.pry
-      json = JSON.parse(result.choices.first.message.content)
+      json = JSON.parse(response.choices.first.message.content)
       json["questions"]
     rescue => e
-      Rails.logger.error("CompanyResearch error: #{e.message}")
+      Rails.logger.error("BuildQuestions error: #{e.message}")
       []
     end
 
     private
 
     attr_reader :interview
+
+    def track_tokens_usage(response)
+      @attempt.update(
+        prompt_tokens: response.usage.prompt_tokens, # input tokens
+        completion_tokens: response.usage.completion_tokens # outputs tokens
+      )
+    end
 
     def company_context
       ::FetchCompanyData.call(interview)
@@ -51,6 +56,7 @@ module Openai
           - "question": the full question text
           - "difficulty": one of ["easy", "medium", "hard"]
           - "topic": the main focus area (e.g. "Ruby on Rails", "System Design", "Teamwork")
+          - "rationale": short “why this question exists” or what it’s testing
         - Do NOT include any commentary or text outside the JSON.
       PROMPT
     end

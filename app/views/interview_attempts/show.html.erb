@@ -1,0 +1,116 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+
+      <!-- Header / Attempt Summary -->
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div>
+              <h3 class="fw-bold mb-1">
+                <%= @attempt.interview.role.presence || "Interview" %>
+              </h3>
+              <% if (url = @attempt.interview.company_url).present? %>
+                <p class="text-muted mb-2">
+                  Company:
+                  <%=
+                    begin
+                      link_to URI(url).host, url, target: "_blank", rel: "noopener", class: "text-decoration-none"
+                    rescue
+                      link_to url, url, target: "_blank", rel: "noopener", class: "text-decoration-none"
+                    end
+                  %>
+                </p>
+              <% end %>
+              <div class="small text-muted">
+                Created: <%= @attempt.created_at.strftime("%b %d, %Y %H:%M") %>
+              </div>
+            </div>
+
+            <!-- State badge -->
+            <div>
+              <% state_color =
+                   case @attempt.state
+                   when "completed"   then "success"
+                   when "in_progress" then "primary"
+                   when "ready"       then "info"
+                   when "pending"     then "warning"
+                   else "secondary"
+                   end
+              %>
+              <span class="badge bg-<%= state_color %> fs-6"><%= @attempt.state.to_s.humanize %></span>
+            </div>
+          </div>
+
+          <!-- CTA row -->
+          <div class="mt-4 d-flex flex-wrap gap-2">
+            <%= link_to "Back to Interview",
+                        interview_path(@attempt.interview),
+                        class: "btn btn-outline-secondary" %>
+
+            <%= link_to "Start practice session",
+                        interview_interview_attempts_path(@attempt.interview),
+                        class: "btn btn-primary",
+                        data: { turbo_method: :post } %>
+
+            <% if @attempt.state == "generating" %>
+              <span class="ms-auto text-muted small d-flex align-items-center">
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                Generating question set…
+              </span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions list -->
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            <% if @attempt.interview_questions.any? %>
+              <% @attempt.interview_questions.order(:created_at).each_with_index do |q, idx| %>
+                <div class="list-group-item">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div class="p-2">
+                      <div class="fs-3 fw-bold text-muted mb-2">Question <%= idx + 1 %></div>
+                      <p class="mb-2"><%= q.question %></p>
+
+                      <div class="d-flex flex-wrap gap-2 mt-3 mb-3">
+                        <% if q.category.present? %>
+                          <span class="badge rounded-pill text-bg-secondary"><%= q.category %></span>
+                        <% end %>
+                        <% if q.difficulty.present? %>
+                          <% diff_color = { "easy"=>"success", "medium"=>"warning", "hard"=>"danger" }[q.difficulty] || "secondary" %>
+                          <span class="badge rounded-pill bg-<%= diff_color %>"><%= q.difficulty %></span>
+                        <% end %>
+                        <% if q.topic.present? %>
+                          <span class="badge rounded-pill text-bg-light"><%= q.topic %></span>
+                        <% end %>
+                        <%# if q.score.present? %>
+<!--                          <span class="badge rounded-pill bg-success">Score: <%#= q.score %></span>-->
+                        <%# end %>
+                      </div>
+
+                      <% if q.rationale.present? %>
+                        <details class="mt-2">
+                          <summary class="small text-muted">Why this question?</summary>
+                          <p class="small mb-0 mt-2 text-muted"><%= q.rationale %></p>
+                        </details>
+                      <% end %>
+                    </div>
+
+                  </div>
+                </div>
+              <% end %>
+            <% else %>
+              <div class="list-group-item py-4 text-center text-muted">
+                No questions yet for this attempt.
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
