@@ -7,6 +7,7 @@ class CreateInterviewQuestions < ActiveRecord::Migration[8.0]
       t.string :topic
       t.text :question
       t.text :rationale
+      t.integer :state, null: false, default: 0
 
       t.timestamps
     end
