@@ -1,6 +1,6 @@
 class PracticeSession < ApplicationRecord
   belongs_to :interview
-  has_many :interview_questions
+  has_many :interview_questions, dependent: :destroy
 
   enum :state, [ :pending, :ready, :in_progress, :completed ]
 
