@@ -8,11 +8,12 @@ class BuildQuestions
     return if practice_session.interview_questions.exists?
 
     raw_data = Openai::BuildQuestions.new(interview, practice_session).call
-    # result = InterviewQuestion.insert_all(raw_data)
-    InterviewQuestion.transaction do
-      raw_data.each do |question|
-        practice_session.interview_questions.create(question)
-      end
+    # result = InterviewQuestion.insert_all(raw_data) # Needs adjustment to push all needed attributes
+    # InterviewQuestion.transaction do # Causing a problem with sharing Primary Key
+    #
+    # end
+    raw_data.each do |question|
+      practice_session.interview_questions.create(question)
     end
     practice_session.ready!
   end

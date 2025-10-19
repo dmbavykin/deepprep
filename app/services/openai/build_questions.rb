@@ -51,7 +51,6 @@ module Openai
         - JSON structure must be an object with a single key "questions".
         - "questions" must be an array of exactly 10 objects.
         - Each object must have the following fields:
-          - "id": number from 1 to 10
           - "category": one of ["technical", "behavioral", "company_fit"]
           - "question": the full question text
           - "difficulty": one of ["easy", "medium", "hard"]
