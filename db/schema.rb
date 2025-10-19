@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_18_093252) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_19_191455) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,12 +40,22 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_18_093252) do
   create_table "practice_sessions", force: :cascade do |t|
     t.bigint "interview_id", null: false
     t.integer "state", default: 0, null: false
-    t.decimal "score", precision: 5, scale: 2
-    t.integer "prompt_tokens", default: 0
-    t.integer "completion_tokens", default: 0
+    t.integer "score", limit: 2
+    t.integer "prompt_tokens", default: 0, null: false
+    t.integer "completion_tokens", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["interview_id"], name: "index_practice_sessions_on_interview_id"
+  end
+
+  create_table "question_answers", force: :cascade do |t|
+    t.bigint "interview_question_id", null: false
+    t.text "content", null: false
+    t.integer "score", default: 0, null: false
+    t.text "feedback"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["interview_question_id"], name: "index_question_answers_on_interview_question_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -68,4 +78,5 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_18_093252) do
   add_foreign_key "interview_questions", "practice_sessions"
   add_foreign_key "interviews", "users"
   add_foreign_key "practice_sessions", "interviews"
+  add_foreign_key "question_answers", "interview_questions"
 end
