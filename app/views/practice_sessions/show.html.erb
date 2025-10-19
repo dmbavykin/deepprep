@@ -49,9 +49,8 @@
                         class: "btn btn-outline-secondary" %>
 
             <%= link_to "Start practice session",
-                        interview_practice_sessions_path(@practice_session.interview_id),
-                        class: "btn btn-primary",
-                        data: { turbo_method: :post } %>
+                        interview_practice_session_answers_path(@practice_session.interview_id, @practice_session),
+                        class: "btn btn-primary" %>
 
             <% if @practice_session.state == "generating" %>
               <span class="ms-auto text-muted small d-flex align-items-center">
