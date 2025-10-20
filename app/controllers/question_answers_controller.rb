@@ -4,7 +4,7 @@ class QuestionAnswersController < ApplicationController
   def index
     @interview = current_user.interviews.find(params[:interview_id])
     @practice_session = @interview.practice_sessions.includes(:interview_questions).find(params[:practice_session_id])
-    @question = @practice_session.interview_questions.pending.first
+    @question = @practice_session.interview_questions.pending.order("RANDOM()").first
   end
 
   def create
