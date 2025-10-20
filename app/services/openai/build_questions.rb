@@ -31,6 +31,9 @@ module Openai
 
     def company_context
       ::FetchCompanyData.call(interview)
+    rescue => e
+      Rails.logger.error("FetchCompanyData error: #{e.message}")
+      "We could not pull and build the company context. Try your best with the rest of available data."
     end
 
     def messages
