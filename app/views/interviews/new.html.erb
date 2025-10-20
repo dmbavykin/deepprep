@@ -8,6 +8,18 @@
             Enter the job details below — DeepPrep will analyze the description and generate AI-based interview questions tailored for your role.
           </p>
 
+          <% if @interview.errors.any? %>
+            <div class="alert alert-danger">
+              <h5 class="fw-bold mb-3">
+                <%= pluralize(@interview.errors.count, "error") %> prevented this interview from being created:
+              </h5>
+              <ul class="mb-0">
+                <% @interview.errors.full_messages.each do |msg| %>
+                  <li><%= msg %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
           <%= form_for(@interview) do |f| %>
             <div class="accordion" id="interviewAccordion">
 
@@ -26,6 +38,9 @@
                      class="accordion-collapse collapse show"
                      aria-labelledby="headingUrl"
                      data-bs-parent="#interviewAccordion">
+                  <% @interview.errors.full_messages_for(:company_url).each do |msg| %>
+                    <div class="invalid-feedback"><%= msg %></div>
+                  <% end %>
                   <div class="accordion-body">
                     <%= f.label :company_url, "Company Website", class: "form-label fw-semibold" %>
                     <%= f.text_field :company_url,
@@ -100,7 +115,7 @@
 
             <!-- Submit -->
             <div class="text-center mt-5">
-              <%= f.submit "Generate AI Questions",
+              <%= f.submit "Create Interview",
                            class: "btn btn-primary btn-lg px-5" %>
             </div>
           <% end %>

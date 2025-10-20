@@ -25,9 +25,49 @@
             <% end %>
           </div>
 
-          <%= link_to "View", interview_path(interview), class: "btn btn-sm btn-outline-primary" %>
+          <div class="d-flex gap-2">
+            <%= link_to "View", interview_path(interview), class: "btn btn-sm btn-outline-primary" %>
+
+            <!-- Trigger delete confirmation modal -->
+            <button type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#deleteInterviewModal_<%= interview.id %>">
+              Delete
+            </button>
+          </div>
         </div>
-      <% end %>
+
+        <!-- Delete confirmation modal -->
+        <div class="modal fade" id="deleteInterviewModal_<%= interview.id %>" tabindex="-1"
+             aria-labelledby="deleteInterviewLabel_<%= interview.id %>" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header border-0">
+                <h5 class="modal-title fw-semibold" id="deleteInterviewLabel_<%= interview.id %>">
+                  Delete Interview
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                Are you sure you want to delete
+                <strong><%= interview.role.presence || "this interview" %></strong>?
+                This action cannot be undone.
+              </div>
+              <div class="modal-footer border-0">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                  Cancel
+                </button>
+                <%= button_to "Delete",
+                              interview_path(interview),
+                              method: :delete,
+                              class: "btn btn-danger" %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    <% end %>
     </div>
   <% else %>
     <div class="text-center text-muted py-5">
