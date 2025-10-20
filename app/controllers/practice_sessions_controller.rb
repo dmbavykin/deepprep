@@ -17,4 +17,15 @@ class PracticeSessionsController < ApplicationController
     @interview = current_user.interviews.find(params[:interview_id])
     @practice_session = @interview.practice_sessions.includes(:interview_questions).find(params[:id])
   end
+
+  def destroy
+    interview = current_user.interviews.find(params[:interview_id])
+    practice_session = interview.practice_sessions.find(params[:id])
+
+    if practice_session.destroy
+      redirect_to interview_path(interview), success: "Practice session has been deleted"
+    else
+      redirect_to interview_path(interview), alert: "Can not delete it"
+    end
+  end
 end

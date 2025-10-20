@@ -16,7 +16,7 @@ Rails.application.routes.draw do
   root "pages#home"
 
   resources :interviews, except: %i[edit update] do
-    resources :practice_sessions, only: %i[create show] do
+    resources :practice_sessions, only: %i[create show destroy] do
       resources :answers, controller: :question_answers, only: %i[index create]
     end
   end

@@ -23,9 +23,9 @@ class InterviewsController < ApplicationController
   end
 
   def destroy
-    @interview = current_user.interviews.find(params[:id])
-    if @interview.destroy
-      redirect_to interviews_path, success: "Interview was deleted"
+    interview = current_user.interviews.find(params[:id])
+    if interview.destroy
+      redirect_to interviews_path, success: "Interview has been deleted"
     else
       redirect_to interviews_path, alert: "Can not delete it"
     end
