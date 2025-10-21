@@ -51,7 +51,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_19_191455) do
   create_table "question_answers", force: :cascade do |t|
     t.bigint "interview_question_id", null: false
     t.text "content", null: false
-    t.integer "score", default: 0, null: false
+    t.integer "score"
     t.text "feedback"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
