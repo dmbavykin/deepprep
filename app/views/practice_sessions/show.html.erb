@@ -62,54 +62,7 @@
         </div>
       </div>
 
-      <!-- Questions list -->
-      <div class="card shadow-sm border-0">
-        <div class="card-body p-0">
-          <div class="list-group list-group-flush">
-            <% if @practice_session.interview_questions.any? %>
-              <% @practice_session.interview_questions.order(:created_at).each_with_index do |q, idx| %>
-                <div class="list-group-item">
-                  <div class="d-flex justify-content-between align-items-start">
-                    <div class="p-2">
-                      <div class="fs-3 fw-bold text-muted mb-2">Question <%= idx + 1 %></div>
-                      <p class="mb-2"><%= q.question %></p>
-
-                      <div class="d-flex flex-wrap gap-2 mt-3 mb-3">
-                        <% if q.category.present? %>
-                          <span class="badge rounded-pill text-bg-secondary"><%= q.category %></span>
-                        <% end %>
-                        <% if q.difficulty.present? %>
-                          <% diff_color = { "easy"=>"success", "medium"=>"warning", "hard"=>"danger" }[q.difficulty] || "secondary" %>
-                          <span class="badge rounded-pill bg-<%= diff_color %>"><%= q.difficulty %></span>
-                        <% end %>
-                        <% if q.topic.present? %>
-                          <span class="badge rounded-pill text-bg-light"><%= q.topic %></span>
-                        <% end %>
-                        <%# if q.score.present? %>
-<!--                          <span class="badge rounded-pill bg-success">Score: <%#= q.score %></span>-->
-                        <%# end %>
-                      </div>
-
-                      <% if q.rationale.present? %>
-                        <details class="mt-2">
-                          <summary class="small text-muted">Why this question?</summary>
-                          <p class="small mb-0 mt-2 text-muted"><%= q.rationale %></p>
-                        </details>
-                      <% end %>
-                    </div>
-
-                  </div>
-                </div>
-              <% end %>
-            <% else %>
-              <div class="list-group-item py-4 text-center text-muted">
-                No questions yet for this practice session.
-              </div>
-            <% end %>
-          </div>
-        </div>
-      </div>
-
+      <%= render partial: 'question_list' %>
     </div>
   </div>
 </div>
