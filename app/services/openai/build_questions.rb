@@ -11,10 +11,11 @@ module Openai
         response_format: { type: "json_object" },
         messages: messages
       )
+      track_tokens_usage(response)
       json = JSON.parse(response.choices.first.message.content)
       json["questions"]
     rescue => e
-      Rails.logger.error("BuildQuestions error: #{e.message}")
+      Rails.logger.error("Openai::BuildQuestions error: #{e.message}")
       []
     end
 
@@ -33,7 +34,7 @@ module Openai
       ::FetchCompanyData.call(interview)
     rescue => e
       Rails.logger.error("FetchCompanyData error: #{e.message}")
-      "We could not pull and build the company context. Try your best with the rest of available data."
+      "We could not retrieve company information. Use only the role and job description."
     end
 
     def messages

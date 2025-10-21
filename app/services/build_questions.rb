@@ -1,6 +1,6 @@
 class BuildQuestions
-  def initialize(interview, practice_session_id)
-    @interview = interview
+  def initialize(interview_id, practice_session_id)
+    @interview = Interview.find(interview_id)
     @practice_session = interview.practice_sessions.find(practice_session_id)
   end
 
