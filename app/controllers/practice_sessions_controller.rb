@@ -9,7 +9,7 @@ class PracticeSessionsController < ApplicationController
       BuildQuestionsJob.perform_async(practice_session.interview_id, practice_session.id)
       redirect_to interview_path(interview)
     else
-      redirect_to interview_path(interview), alert: 'Something went wrong'
+      redirect_to interview_path(interview), alert: "Something went wrong"
     end
   end
 
