@@ -26,7 +26,7 @@
           <% if @question.present? %>
             <div class="d-flex justify-content-between align-items-start mb-2">
               <div class="small text-muted">
-                Question 1 of <%= @practice_session.interview_questions.size %>
+                Question <%= @practice_session.interview_questions.size - @practice_session.interview_questions.pending.size %> of <%= @practice_session.interview_questions.size %>
               </div>
               <div class="d-flex gap-2">
                 <% if @question.difficulty.present? %>
