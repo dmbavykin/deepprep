@@ -10,7 +10,7 @@ class ScoreAnswer
     return unless question.answered?
 
     question.scoring!
-    raw_data = Openai::ScoreAnswer.new(interview, practice_session, question).call
+    raw_data = Openai::ScoreAnswer.call(interview, practice_session, question)
     answer.score = raw_data[:score]
     answer.feedback = raw_data[:feedback]
     answer.save

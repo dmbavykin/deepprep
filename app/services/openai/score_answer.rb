@@ -1,5 +1,9 @@
 module Openai
   class ScoreAnswer
+    def self.call(interview, practice_session, question)
+      new(interview, practice_session, question).call
+    end
+
     def initialize(interview, practice_session, question)
       @interview = interview
       @practice_session = practice_session
