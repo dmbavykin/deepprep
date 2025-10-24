@@ -5,9 +5,9 @@ class BuildQuestions
   end
 
   def call
-    return if practice_session.interview_questions.exists?
+    return if !practice_session.pending? || practice_session.interview_questions.exists?
 
-    raw_data = Openai::BuildQuestions.new(interview, practice_session).call
+    raw_data = Openai::BuildQuestions.call(interview, practice_session)
     # result = InterviewQuestion.insert_all(raw_data) # Needs adjustment to push all needed attributes
     # InterviewQuestion.transaction do # Causing a problem with sharing Primary Key
     #

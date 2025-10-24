@@ -1,5 +1,9 @@
 module Openai
   class BuildQuestions
+    def self.call(interview, practice_session)
+      new(interview, practice_session).call
+    end
+
     def initialize(interview, practice_session)
       @interview = interview
       @practice_session = practice_session
