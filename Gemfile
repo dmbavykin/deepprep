@@ -14,7 +14,7 @@ gem "stimulus-rails"
 # Bundle and process CSS [https://github.com/rails/cssbundling-rails]
 gem "cssbundling-rails"
 gem "devise", "~> 4.9"
-gem "openai", "~> 0.33.0"
+gem "openai", "~> 0.34.1"
 gem "httparty"
 gem "sidekiq", "~> 8.0"
 gem "redis", ">= 5.4.1"
