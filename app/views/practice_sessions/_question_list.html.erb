@@ -18,11 +18,11 @@
 
                 <div class="d-flex flex-wrap gap-2 mt-3 mb-3">
                   <% if q.category.present? %>
-                    <span class="badge rounded-pill text-bg-secondary"><%= q.category %></span>
+                    <span class="badge rounded-pill text-bg-secondary"><%= q.category.humanize %></span>
                   <% end %>
                   <% if q.difficulty.present? %>
                     <% diff_color = { "easy"=>"success", "medium"=>"warning", "hard"=>"danger" }[q.difficulty] || "secondary" %>
-                    <span class="badge rounded-pill bg-<%= diff_color %>"><%= q.difficulty %></span>
+                    <span class="badge rounded-pill bg-<%= diff_color %>"><%= q.difficulty.humanize %></span>
                   <% end %>
                   <% if q.topic.present? %>
                     <span class="badge rounded-pill text-bg-light"><%= q.topic %></span>
@@ -50,15 +50,15 @@
                         <p class="mb-1 fw-semibold text-secondary">AI Feedback:</p>
                         <div class="bg-white p-2 rounded border small">
                           <% sections = {
-                            "strengths" => "text-success",
-                            "weaknesses" => "text-danger",
-                            "suggestions" => "text-info"
+                            "strengths" => "success",
+                            "weaknesses" => "danger",
+                            "suggestions" => "info"
                           } %>
 
                           <% sections.each do |section, color_class| %>
                             <% next unless answer.feedback[section].present? %>
-                            <div class="feedback-section mb-3">
-                              <p class="fw-semibold mb-1 <%= color_class %>">
+                            <div class="feedback-section alert alert-<%= color_class %> mb-3">
+                              <p class="fw-semibold mb-1 text-<%= color_class %>">
                                 <%= section.capitalize %>:
                               </p>
                               <ul class="mb-0 ps-3">
