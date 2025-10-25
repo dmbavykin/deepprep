@@ -1,0 +1,35 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <% if @product.present? %>
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4 text-center">
+            <h3 class="fw-bold mb-3"><%= @product.name %></h3>
+
+            <% if @product.description.present? %>
+              <p class="text-muted mb-4"><%= @product.description %></p>
+            <% end %>
+
+            <% if @product.amount_cents.present? %>
+              <h4 class="mb-4"><%= number_to_currency(@product.amount_cents / 100.0, unit: @product.currency.upcase) %></h4>
+            <% end %>
+
+            <% if user_signed_in? %>
+              <!-- Authenticated: start Stripe checkout -->
+              <%#= button_to "Buy Now", 'checkout_create_path(product_id: @product.stripe_id)', class: "btn btn-primary btn-lg px-5" %>
+              <%= link_to "Buy Now", 'checkout_create_path(product_id: @product.stripe_id)', class: "btn btn-primary btn-lg px-5" %>
+            <% else %>
+              <%= link_to "Sign in to buy",
+                          new_user_session_path,
+                          class: "btn btn-outline-primary btn-lg px-5" %>
+            <% end %>
+          </div>
+        </div>
+      <% else %>
+        <div class="text-center py-5 text-muted">
+          <h5>No active products found</h5>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -15,6 +15,8 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "pages#home"
 
+  resources :prices, only: %i[index]
+
   resources :interviews, except: %i[edit update] do
     resources :practice_sessions, only: %i[create show destroy] do
       resources :answers, controller: :question_answers, only: %i[index create]
