@@ -22,7 +22,7 @@ module Openai
       json = JSON.parse(response.choices.first.message.content)
       {
         score: json["score"].to_i.clamp(0, 100),
-        feedback: sanitize_feedback(json["feedback"])
+        feedback: json["feedback"]
       }
     rescue => e
       Rails.logger.error("Openai::ScoreAnswer error: #{e.message}")
@@ -60,29 +60,33 @@ module Openai
     def system_prompt
       <<~PROMPT
         You are an expert AI interviewer and technical evaluator.
-
         Your task:
         - Evaluate a candidate's written answer to a specific interview question.
         - Use the company context, role, and job description to better understand what the question is testing.
         - Be objective, consistent, and fair.
 
-        Output **MUST** be valid JSON, with exactly:
+        Output **MUST** be valid JSON, with exactly the following structure:
         {
           "score": integer (0–100),
-          "feedback": "string"
+          "feedback": {
+            "strengths": [ "string", "string", ... ],
+            "weaknesses": [ "string", "string", ... ],
+            "suggestions": [ "string", "string", ... ]
+          }
         }
 
-        Feedback rules:
-        - If the answer is excellent, highlight its strengths.
-        - If it’s weak, clearly explain the missing points or incorrect logic.
-        - Give concrete suggestions for improvement if applicable.
-        - Do not put the score in feedback.
-        - Do not provide next steps or questions.
-        - The feedback should be concise, readable, and safe for HTML rendering (no scripts, no external links).
-        - The feedback must be in HTML adapted to Bootstrap 5 to highlight different sections of feedback in a human readable way.
-        - Avoid generic praise like "Good job!" without substance.
+        Formatting & rules:
+        - Always include all three feedback keys even if one array is empty.
+        - Each array item must be a single, clear sentence (avoid long paragraphs).
+        - Do NOT include HTML or Markdown inside strings.
+        - Do NOT include commentary, code, or reasoning outside of JSON.
+        - Keep feedback practical, concise, and relevant to the question.
+        - Do NOT repeat the score or summarize it inside feedback.
+        - Do NOT add “next steps,” “follow-up questions,” or external links.
+        - Use factual, constructive tone. Avoid generic praise (e.g., “Good job!”).
       PROMPT
     end
+
 
     def user_prompt
       <<~PROMPT

@@ -48,13 +48,32 @@
 
                       <div>
                         <p class="mb-1 fw-semibold text-secondary">AI Feedback:</p>
-                        <div class="bg-white p-2 rounded border small text-muted">
-                          <%= raw(answer.feedback) %>
+                        <div class="bg-white p-2 rounded border small">
+                          <% sections = {
+                            "strengths" => "text-success",
+                            "weaknesses" => "text-danger",
+                            "suggestions" => "text-info"
+                          } %>
+
+                          <% sections.each do |section, color_class| %>
+                            <% next unless answer.feedback[section].present? %>
+                            <div class="feedback-section mb-3">
+                              <p class="fw-semibold mb-1 <%= color_class %>">
+                                <%= section.capitalize %>:
+                              </p>
+                              <ul class="mb-0 ps-3">
+                                <% answer.feedback[section].each do |point| %>
+                                  <li><%= sanitize(point) %></li>
+                                <% end %>
+                              </ul>
+                            </div>
+                          <% end %>
                         </div>
                       </div>
                     </div>
                   </details>
                 <% end %>
+
               </div>
 
             </div>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_19_191455) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_25_062036) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -52,7 +52,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_19_191455) do
     t.bigint "interview_question_id", null: false
     t.text "content", null: false
     t.integer "score"
-    t.text "feedback"
+    t.json "feedback", default: "{}"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["interview_question_id"], name: "index_question_answers_on_interview_question_id"
