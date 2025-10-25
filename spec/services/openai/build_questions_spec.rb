@@ -51,7 +51,7 @@ RSpec.describe Openai::BuildQuestions, type: :service do
       before do
         malformed = instance_double(
           "OpenAI::Response",
-          choices: [instance_double("Choice", message: instance_double("Message", content: "not json"))],
+          choices: [ instance_double("Choice", message: instance_double("Message", content: "not json")) ],
           usage: instance_double("Usage", prompt_tokens: 10, completion_tokens: 5)
         )
         allow(::OpenAIClient.chat.completions).to receive(:create).and_return(malformed)

@@ -33,8 +33,8 @@ group :development, :test do
   gem "pry-byebug"
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
-  gem 'rspec-rails', '~> 8.0.0'
-  gem 'factory_bot_rails'
+  gem "rspec-rails", "~> 8.0.0"
+  gem "factory_bot_rails"
   gem "ffaker"
   gem "vcr"
   gem "webmock"

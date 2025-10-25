@@ -45,4 +45,3 @@ RSpec.describe ScoreAnswer, type: :service do
     end
   end
 end
-
