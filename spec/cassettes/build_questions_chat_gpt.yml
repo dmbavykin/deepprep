@@ -1,0 +1,147 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.openai.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-5-nano","response_format":{"type":"json_object"},"messages":[{"role":"system","content":"You
+        are an expert technical interviewer AI.\nYour job is to generate clear, relevant,
+        and insightful technical and behavioral interview questions\nbased on company
+        information, role, and job description.\n\nOutput Format Rules:\n- Return
+        ONLY valid JSON.\n- JSON structure must be an object with a single key \"questions\".\n-
+        \"questions\" must be an array of exactly 10 objects.\n- Each object must
+        have the following fields:\n  - \"category\": one of [\"technical\", \"behavioral\",
+        \"company_fit\"]\n  - \"question\": the full question text\n  - \"difficulty\":
+        one of [\"easy\", \"medium\", \"hard\"]\n  - \"topic\": the main focus area
+        (e.g. \"Ruby on Rails\", \"System Design\", \"Teamwork\")\n  - \"rationale\":
+        short “why this question exists” or what it’s testing\n- Do NOT include any
+        commentary or text outside the JSON.\n"},{"role":"user","content":"Company
+        Context:\nCompany builds AI products.\n\nRole: Senior Ruby Engineer\n\nJob
+        Description:\nDevelop scalable Rails systems and APIs.\n\nGenerate 10 questions
+        that would be most relevant for preparing for an interview for this position.\nMix
+        technical, behavioral, and company-fit questions.\n"}]}'
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - application/json
+      User-Agent:
+      - Ruby
+      Host:
+      - api.openai.com
+      X-Stainless-Arch:
+      - arm64
+      X-Stainless-Lang:
+      - ruby
+      X-Stainless-Os:
+      - MacOS
+      X-Stainless-Package-Version:
+      - 0.33.0
+      X-Stainless-Runtime:
+      - ruby
+      X-Stainless-Runtime-Version:
+      - 3.2.2
+      Content-Type:
+      - application/json
+      Authorization:
+      - Bearer sk-proj-*
+      X-Stainless-Retry-Count:
+      - '0'
+      X-Stainless-Timeout:
+      - '600.0'
+      Content-Length:
+      - '1273'
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 24 Oct 2025 15:09:10 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Access-Control-Expose-Headers:
+      - X-Request-ID
+      Openai-Organization:
+      - bavyking-solution-srl
+      Openai-Processing-Ms:
+      - '36606'
+      Openai-Project:
+      - proj_XvRl1J1lUUhsQVDbAeMtgCSE
+      Openai-Version:
+      - '2020-10-01'
+      X-Envoy-Upstream-Service-Time:
+      - '36968'
+      X-Ratelimit-Limit-Requests:
+      - '500'
+      X-Ratelimit-Limit-Tokens:
+      - '200000'
+      X-Ratelimit-Remaining-Requests:
+      - '499'
+      X-Ratelimit-Remaining-Tokens:
+      - '199727'
+      X-Ratelimit-Reset-Requests:
+      - 120ms
+      X-Ratelimit-Reset-Tokens:
+      - 81ms
+      X-Request-Id:
+      - req_994378fbcaf845d598341f856f4aba78
+      X-Openai-Proxy-Wasm:
+      - v0.1
+      Cf-Cache-Status:
+      - DYNAMIC
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - 993a63ddabb6e0c7-OTP
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "id": "chatcmpl-CUDh32WSwu9WgnQmBj7bzPrguhcew",
+          "object": "chat.completion",
+          "created": 1761318513,
+          "model": "gpt-5-nano-2025-08-07",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"questions\": [\n    {\n      \"category\": \"technical\",\n      \"question\": \"How would you design a scalable API in Rails to serve AI-generated content to millions of users, discuss architecture components, database choices, and potential bottlenecks?\",\n      \"difficulty\": \"hard\",\n      \"topic\": \"System Design\",\n      \"rationale\": \"Assess the ability to architect scalable Rails APIs handling AI workloads, including components, data storage, and performance bottlenecks.\"\n    },\n    {\n      \"category\": \"technical\",\n      \"question\": \"Explain how you would structure a Rails application to support multi-tenant data isolation for enterprise customers.\",\n      \"difficulty\": \"medium\",\n      \"topic\": \"Rails Architecture\",\n      \"rationale\": \"Evaluate approaches to multi-tenant design, data isolation strategies, and security considerations.\"\n    },\n    {\n      \"category\": \"technical\",\n      \"question\": \"What strategies would you use to optimize Rails performance in a high-traffic API, including database indexing, caching, and background processing?\",\n      \"difficulty\": \"medium\",\n      \"topic\": \"Performance & Scaling\",\n      \"rationale\": \"Demonstrates performance optimization across Rails, data access, and asynchronous work for large scale.\"\n    },\n    {\n      \"category\": \"technical\",\n      \"question\": \"Describe how you would implement asynchronous processing for long-running AI tasks in Rails, comparing Sidekiq vs Active Job, and how to monitor retries and failures.\",\n      \"difficulty\": \"medium\",\n      \"topic\": \"Background Jobs & Asynchronous Processing\",\n      \"rationale\": \"Tests familiarity with background job frameworks, reliability, observability, and failure handling.\"\n    },\n    {\n      \"category\": \"technical\",\n      \"question\": \"How do you ensure security and compliance when exposing AI generated data via API, including authentication, authorization, rate limiting, and data leakage prevention?\",\n      \"difficulty\": \"medium\",\n      \"topic\": \"Security & Compliance\",\n      \"rationale\": \"Assesses design decisions for secure, compliant API exposure in AI product contexts.\"\n    },\n    {\n      \"category\": \"technical\",\n      \"question\": \"What testing strategy would you adopt for Rails APIs delivering AI features, including unit, integration, contract tests, and performance tests?\",\n      \"difficulty\": \"medium\",\n      \"topic\": \"Testing & Quality\",\n      \"rationale\": \"Evaluates a comprehensive testing approach for AI-enabled Rails APIs.\"\n    },\n    {\n      \"category\": \"behavioral\",\n      \"question\": \"Tell us about a time you collaborated with data scientists or ML engineers to deliver a product feature. What were the challenges and outcomes?\",\n      \"difficulty\": \"medium\",\n      \"topic\": \"Cross-Functional Collaboration\",\n      \"rationale\": \"Measures collaboration, communication, and impact across data science and engineering teams.\"\n    },\n    {\n      \"category\": \"behavioral\",\n      \"question\": \"Describe a situation where you mentored junior engineers on Rails best practices. What approach did you take and what was the result?\",\n      \"difficulty\": \"easy\",\n      \"topic\": \"Mentorship\",\n      \"rationale\": \"Assesses leadership style, knowledge transfer, and ability to grow the team.\"\n    },\n    {\n      \"category\": \"company_fit\",\n      \"question\": \"How do you prioritize roadmap features when building AI enabled products, balancing user impact, privacy, latency, and cost?\",\n      \"difficulty\": \"medium\",\n      \"topic\": \"Product Strategy\",\n      \"rationale\": \"Evaluates product judgment and prioritization skills in an AI product context.\"\n    },\n    {\n      \"category\": \"technical\",\n      \"question\": \"Explain how you would approach database migrations in a Rails monolith that is gradually being broken into services, ensuring backward compatibility.\",\n      \"difficulty\": \"hard\",\n      \"topic\": \"Database Migrations & Microservices\",\n      \"rationale\": \"Tests strategy for evolving architecture while preserving service stability and compatibility.\"\n    }\n  ]\n}",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 246,
+            "completion_tokens": 2675,
+            "total_tokens": 2921,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1856,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+  recorded_at: Fri, 24 Oct 2025 15:09:10 GMT
+recorded_with: VCR 6.3.1

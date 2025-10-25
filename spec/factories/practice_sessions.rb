@@ -3,8 +3,8 @@ FactoryBot.define do
     association :interview
     state { 0 }
     score { rand(0..100) }
-    prompt_tokens { rand(100..300) }
-    completion_tokens { rand(100..300) }
+    prompt_tokens { 0 }
+    completion_tokens { 0 }
 
     trait :ready do
       state { 1 }
