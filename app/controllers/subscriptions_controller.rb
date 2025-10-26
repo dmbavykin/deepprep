@@ -6,7 +6,7 @@ class SubscriptionsController < ApplicationController
     session = Stripe::Checkout::Session.create(
       mode: "subscription",
       # payment_method_types: ["card"],
-      line_items: [{ price: product.default_price, quantity: 1 }],
+      line_items: [ { price: product.default_price, quantity: 1 } ],
       success_url: success_subscriptions_url + "?session_id={CHECKOUT_SESSION_ID}",
       cancel_url: cancel_subscriptions_url,
       automatic_tax: { enabled: true },
