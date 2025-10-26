@@ -6,4 +6,5 @@ class User < ApplicationRecord
          :confirmable
 
   has_many :interviews, dependent: :destroy
+  has_many :subscriptions, dependent: :destroy
 end

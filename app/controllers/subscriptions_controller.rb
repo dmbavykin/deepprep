@@ -19,8 +19,20 @@ class SubscriptionsController < ApplicationController
   end
 
   def success
-    Rails.logger.info params.to_unsafe_h
-    binding.pry
+    session = Stripe::Checkout::Session.retrieve(params[:session_id])
+    subscription = Stripe::Subscription.retrieve(session.subscription)
+    item = subscription.items.data.first
+    current_user.update!(stripe_customer_id: subscription.customer)
+
+    current_user.subscriptions.create!(
+      stripe_subscription_id: subscription.id,
+      stripe_price_id: item.price.id,
+      stripe_product_id: item.price.product,
+      status: subscription.status,
+      current_period_start: Time.at(item.current_period_start),
+      current_period_end: Time.at(item.current_period_end),
+    )
+    redirect_to interviews_path, notice: "Subscription activated!"
   end
 
   def cancel
