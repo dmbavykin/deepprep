@@ -15,9 +15,10 @@
             <% end %>
 
             <% if user_signed_in? %>
-              <!-- Authenticated: start Stripe checkout -->
-              <%#= button_to "Buy Now", 'checkout_create_path(product_id: @product.stripe_id)', class: "btn btn-primary btn-lg px-5" %>
-              <%= link_to "Buy Now", 'checkout_create_path(product_id: @product.stripe_id)', class: "btn btn-primary btn-lg px-5" %>
+              <%= button_to "Buy Now",
+                            subscriptions_path,
+                            class: "btn btn-primary btn-lg px-5",
+                            data: { turbo: false } %>
             <% else %>
               <%= link_to "Sign in to buy",
                           new_user_session_path,

@@ -22,4 +22,9 @@ Rails.application.routes.draw do
       resources :answers, controller: :question_answers, only: %i[index create]
     end
   end
+
+  resources :subscriptions, only: %i[create] do
+    get :success, on: :collection
+    get :cancel, on: :collection
+  end
 end
