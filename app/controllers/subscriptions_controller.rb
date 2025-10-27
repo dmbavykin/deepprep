@@ -3,17 +3,25 @@ class SubscriptionsController < ApplicationController
 
   def create
     product = StripeProduct.active.last
-    session = Stripe::Checkout::Session.create(
+    payload = {
       mode: "subscription",
       # payment_method_types: ["card"],
       line_items: [ { price: product.default_price, quantity: 1 } ],
       success_url: success_subscriptions_url + "?session_id={CHECKOUT_SESSION_ID}",
       cancel_url: cancel_subscriptions_url,
       automatic_tax: { enabled: true },
-      customer_email: current_user.email,
+      customer_update: {
+        name: "auto"
+      },
       tax_id_collection: { enabled: true },
       allow_promotion_codes: true
-    )
+    }
+    if current_user.stripe_customer_id.present?
+      payload[:customer] = current_user.stripe_customer_id
+    else
+      customer_email[:customer] = current_user.email
+    end
+    session = Stripe::Checkout::Session.create(payload)
 
     redirect_to session.url, allow_other_host: true
   end

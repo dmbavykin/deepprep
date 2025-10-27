@@ -27,4 +27,6 @@ Rails.application.routes.draw do
     get :success, on: :collection
     get :cancel, on: :collection
   end
+
+  resources :stripe_webhooks, only: :create
 end
