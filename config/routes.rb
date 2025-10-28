@@ -29,4 +29,10 @@ Rails.application.routes.draw do
   end
 
   resources :stripe_webhooks, only: :create
+
+  namespace :admin do
+    root to: "dashboard#index"
+
+    resources :users
+  end
 end
