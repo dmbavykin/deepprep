@@ -10,14 +10,12 @@ class SubscriptionsController < ApplicationController
       success_url: success_subscriptions_url + "?session_id={CHECKOUT_SESSION_ID}",
       cancel_url: cancel_subscriptions_url,
       automatic_tax: { enabled: true },
-      customer_update: {
-        name: "auto"
-      },
       tax_id_collection: { enabled: true },
       allow_promotion_codes: true
     }
     if current_user.stripe_customer_id.present?
       payload[:customer] = current_user.stripe_customer_id
+      payload[:customer_update] = { name: "auto" }
     else
       payload[:customer_email] = current_user.email
     end
