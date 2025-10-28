@@ -4,7 +4,7 @@ class StripeWebhooksController < ApplicationController
   def create
     payload = request.body.read
     sig_header = request.env["HTTP_STRIPE_SIGNATURE"]
-    secret = Rails.application.credentials.dig(:stripe, :webhook_signing_secret)
+    secret = Rails.application.credentials.dig(Rails.env, :stripe, :webhook_signing_secret)
 
     begin
       event = Stripe::Webhook.construct_event(payload, sig_header, secret)
