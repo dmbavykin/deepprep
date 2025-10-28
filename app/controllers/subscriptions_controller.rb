@@ -19,7 +19,7 @@ class SubscriptionsController < ApplicationController
     if current_user.stripe_customer_id.present?
       payload[:customer] = current_user.stripe_customer_id
     else
-      customer_email[:customer] = current_user.email
+      payload[:customer_email] = current_user.email
     end
     session = Stripe::Checkout::Session.create(payload)
 
