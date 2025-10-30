@@ -7,6 +7,7 @@ class InterviewsController < ApplicationController
 
   def new
     @interview = Interview.new
+    authorize @interview
   end
 
   def create

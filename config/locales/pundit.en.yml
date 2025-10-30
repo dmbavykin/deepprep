@@ -1,0 +1,5 @@
+en:
+  pundit:
+    default: 'You are not authorized to perform this action.'
+    interview_policy:
+      new?: 'You cannot create more than 1 interview without an active subscription!'
