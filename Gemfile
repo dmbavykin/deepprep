@@ -29,6 +29,7 @@ gem "bootsnap", require: false
 gem "thruster", require: false
 gem "resend"
 gem "stripe"
+gem "pundit", "~> 2.5"
 
 group :development, :test do
   gem "pry-byebug"
