@@ -11,17 +11,23 @@
     <% if user_signed_in? %>
       <%= link_to "Start Interview", new_interview_path, class: "btn btn-lg btn-primary px-5" %>
     <% else %>
-      <%= link_to "Sign up to start", new_user_registration_path, class: "btn btn-lg btn-primary px-5" %>
+      <%= link_to "Sign up free", new_user_registration_path, class: "btn btn-lg btn-primary px-5" %>
     <% end %>
+
+    <p class="mt-3 text-muted small">
+      No generic prep lists. Every question is tailored to <strong>your role</strong> and <strong>your target company</strong>.
+    </p>
   </div>
 </section>
 
 <!-- Features Section -->
 <section class="py-5">
   <div class="container">
-    <div class="row text-center mb-4">
-      <h2 class="fw-bold">Why DeepPrep?</h2>
-      <p class="text-muted">Designed for engineers who value clarity and deep understanding.</p>
+    <div class="row text-center mb-5">
+      <h2 class="fw-bold">Why Engineers Choose DeepPrep</h2>
+      <p class="text-muted">
+        Built for developers who prefer hands-on learning and meaningful feedback - not rote memorization.
+      </p>
     </div>
 
     <div class="row g-4">
@@ -31,9 +37,9 @@
             <div class="mb-3 text-primary">
               <i class="bi bi-lightning-charge-fill fs-1"></i>
             </div>
-            <h5 class="card-title fw-semibold">Tailored Questions</h5>
+            <h5 class="card-title fw-semibold">Context-Aware Questions</h5>
             <p class="card-text text-muted">
-              Paste a job description or company URL — DeepPrep analyzes it and generates contextual interview questions.
+              Paste any job description - DeepPrep analyzes the stack, role level, and company style to generate tailored technical and behavioral questions.
             </p>
           </div>
         </div>
@@ -45,9 +51,9 @@
             <div class="mb-3 text-primary">
               <i class="bi bi-chat-text-fill fs-1"></i>
             </div>
-            <h5 class="card-title fw-semibold">Answer & Improve</h5>
+            <h5 class="card-title fw-semibold">Answer. Get Feedback.</h5>
             <p class="card-text text-muted">
-              Type your answers directly into the platform and receive instant feedback with improvement tips.
+              Write your answers directly in DeepPrep. Our AI reviewer provides instant clarity, structure, and depth analysis - like a real interviewer.
             </p>
           </div>
         </div>
@@ -57,11 +63,12 @@
         <div class="card h-100 border-0 shadow-sm">
           <div class="card-body">
             <div class="mb-3 text-primary">
-              <i class="bi bi-graph-up-arrow fs-1"></i>
+              <i class="bi bi-heart-pulse-fill fs-1"></i>
             </div>
-            <h5 class="card-title fw-semibold">Track Your Progress</h5>
+            <h5 class="card-title fw-semibold">Try Without Pressure</h5>
             <p class="card-text text-muted">
-              Review past interviews, see your improvement trends, and focus on weak areas over time.
+              Explore DeepPrep risk-free - your first interview session is on us.
+              No credit card required, just sign up and see how AI-driven prep feels in action.
             </p>
           </div>
         </div>
@@ -73,13 +80,15 @@
 <!-- CTA Banner -->
 <section class="py-5 bg-primary text-white text-center">
   <div class="container">
-    <h2 class="fw-bold mb-3">Ready to test your skills?</h2>
-    <p class="mb-4">Get personalized practice questions powered by AI and prepare with confidence.</p>
+    <h2 class="fw-bold mb-3">Level up your interview prep</h2>
+    <p class="mb-4">
+      Practice with purpose. Get contextual questions, instant AI feedback, and see measurable improvement with each session.
+    </p>
 
     <% if user_signed_in? %>
       <%= link_to "Start Interview", new_interview_path, class: "btn btn-light btn-lg px-4" %>
     <% else %>
-      <%= link_to "Sign up to start", new_user_registration_path, class: "btn btn-light btn-lg px-4" %>
+      <%= link_to "Create Account", new_user_registration_path, class: "btn btn-light btn-lg px-4" %>
     <% end %>
   </div>
 </section>
@@ -87,6 +96,6 @@
 <!-- Footer -->
 <footer class="py-4 bg-light text-center text-muted border-top">
   <div class="container small">
-    © <%= Time.current.year %> DeepPrep.ai — Built by an engineer for engineers
+    © <%= Time.current.year %> DeepPrep.ai — Built by engineers for engineers
   </div>
 </footer>
