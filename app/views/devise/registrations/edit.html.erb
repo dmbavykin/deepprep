@@ -65,9 +65,32 @@
             </div>
           <% end %>
 
+          <hr class="my-4">
+          <div class="mb-4 ">
+            <h5 class="fw-semibold mb-3">Billing & Subscription</h5>
+
+            <% if current_user.stripe_customer_id.present? %>
+              <p class="text-muted small mb-4">
+                Manage your subscription, invoices, or payment details directly on Stripe.
+              </p>
+              <%= button_to "Open Billing Portal",
+                            portal_subscriptions_path,
+                            method: :post,
+                            data: { turbo: false },
+                            class: "btn btn-outline-primary px-4" %>
+            <% else %>
+              <p class="text-muted small mb-3">
+                You don’t have an active subscription yet.
+              </p>
+              <%= link_to "View Plans",
+                          pricing_page_path,
+                          class: "btn btn-outline-secondary px-4" %>
+            <% end %>
+          </div>
+
           <!-- Cancel Account -->
           <hr class="my-4">
-          <div class="text-center">
+          <div class="">
             <h5 class="fw-semibold mb-2">Cancel my account</h5>
             <p class="text-muted small mb-3">Unhappy? You can permanently delete your account.</p>
             <%= button_to "Cancel my account",
@@ -77,8 +100,9 @@
                           class: "btn btn-outline-danger" %>
           </div>
 
+          <hr class="my-4">
           <div class="text-center mt-4">
-            <%= link_to "Back", root_path, class: "text-muted text-decoration-none" %>
+            <%= link_to "Back", root_path, class: "btn btn-outline-secondary" %>
           </div>
         </div>
       </div>

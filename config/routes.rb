@@ -26,6 +26,7 @@ Rails.application.routes.draw do
   resources :subscriptions, only: %i[create] do
     get :success, on: :collection
     get :cancel, on: :collection
+    post :portal, on: :collection
   end
 
   resources :stripe_webhooks, only: :create

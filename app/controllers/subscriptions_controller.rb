@@ -43,6 +43,18 @@ class SubscriptionsController < ApplicationController
 
   def cancel
     Rails.logger.info params.to_unsafe_h
-    binding.pry
+  end
+
+  def portal
+    if current_user.stripe_customer_id.blank?
+      redirect_to pricing_path, alert: "You don’t have an active subscription." and return
+    end
+
+    session = Stripe::BillingPortal::Session.create(
+      customer: current_user.stripe_customer_id,
+      return_url: edit_user_registration_url
+    )
+
+    redirect_to session.url, allow_other_host: true
   end
 end
