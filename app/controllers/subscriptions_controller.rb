@@ -3,7 +3,7 @@ class SubscriptionsController < ApplicationController
 
   def create
     if current_user.subscriptions.active.exists?
-      redirect_to(interviews_path, alert: 'You already have an active subscription') and return
+      redirect_to(interviews_path, alert: "You already have an active subscription") and return
     end
     payload = subscription_base_payload
     if current_user.stripe_customer_id.present?
