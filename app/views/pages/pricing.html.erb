@@ -2,7 +2,16 @@
   <div class="row justify-content-center">
     <div class="col-md-8 col-lg-6">
       <% if @product.present? %>
-        <div class="card shadow-sm border-0">
+        <div class="card shadow-sm border-0 overflow-hidden">
+          <div class="bg-warning bg-opacity-25 text-center py-2">
+            <span class="fw-semibold text-warning-emphasis">
+              🎉 Early Bird Offer: 50% off for your first 3 months!
+            </span><br>
+            <small class="text-muted">
+              Limited to the first 100 subscribers — use code <strong>EARLYBIRD50</strong> at checkout.
+            </small>
+          </div>
+
           <div class="card-body p-4 text-center">
             <h3 class="fw-bold mb-3"><%= @product.name %></h3>
 
@@ -11,7 +20,10 @@
             <% end %>
 
             <% if @product.amount_cents.present? %>
-              <h4 class="mb-4"><%= number_to_currency(@product.amount_cents / 100.0, unit: @product.currency.upcase) %></h4>
+              <h4 class="mb-4">
+                <%= number_to_currency(@product.amount_cents / 100.0, unit: @product.currency.upcase) %>
+                <small class="text-muted">/month</small>
+              </h4>
             <% end %>
 
             <% if user_signed_in? %>
@@ -24,6 +36,10 @@
                           new_user_session_path,
                           class: "btn btn-outline-primary btn-lg px-5" %>
             <% end %>
+
+            <p class="small text-muted mt-3 mb-0">
+              Discount applies automatically when using code <strong>EARLYBIRD50</strong>.
+            </p>
           </div>
         </div>
       <% else %>

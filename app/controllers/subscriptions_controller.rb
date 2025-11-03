@@ -2,17 +2,10 @@ class SubscriptionsController < ApplicationController
   before_action :authenticate_user!
 
   def create
-    product = StripeProduct.active.last
-    payload = {
-      mode: "subscription",
-      # payment_method_types: ["card"],
-      line_items: [ { price: product.default_price, quantity: 1 } ],
-      success_url: success_subscriptions_url + "?session_id={CHECKOUT_SESSION_ID}",
-      cancel_url: cancel_subscriptions_url,
-      automatic_tax: { enabled: true },
-      tax_id_collection: { enabled: true },
-      allow_promotion_codes: true
-    }
+    if current_user.subscriptions.active.exists?
+      redirect_to(interviews_path, alert: 'You already have an active subscription') and return
+    end
+    payload = subscription_base_payload
     if current_user.stripe_customer_id.present?
       payload[:customer] = current_user.stripe_customer_id
       payload[:customer_update] = { name: "auto" }
@@ -47,7 +40,7 @@ class SubscriptionsController < ApplicationController
 
   def portal
     if current_user.stripe_customer_id.blank?
-      redirect_to pricing_path, alert: "You don’t have an active subscription." and return
+      redirect_to(pricing_path, alert: "You don’t have an active subscription.") and return
     end
 
     session = Stripe::BillingPortal::Session.create(
@@ -56,5 +49,21 @@ class SubscriptionsController < ApplicationController
     )
 
     redirect_to session.url, allow_other_host: true
+  end
+
+  private
+
+  def subscription_base_payload
+    product = StripeProduct.active.last
+    {
+      mode: "subscription",
+      # payment_method_types: ["card"],
+      line_items: [ { price: product.default_price, quantity: 1 } ],
+      success_url: success_subscriptions_url + "?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url: cancel_subscriptions_url,
+      automatic_tax: { enabled: true },
+      tax_id_collection: { enabled: true },
+      allow_promotion_codes: true
+    }
   end
 end
