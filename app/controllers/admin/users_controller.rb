@@ -7,7 +7,9 @@ module Admin
     end
 
     def show
+      @subscriptions = @user.subscriptions.order(created_at: :desc)
     end
+
 
     def new
       @user = User.new
