@@ -85,6 +85,57 @@
         <% end %>
       </div>
     </div>
+
+    <%# --- Interviews Section --- %>
+    <div class="card shadow-sm mt-4">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Interviews</h5>
+
+        <% if @interviews.any? %>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+              <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Job Description</th>
+                <th>Created</th>
+              </tr>
+              </thead>
+              <tbody>
+              <% @interviews.each do |interview| %>
+                <tr>
+                  <td>
+                    <% if interview.company_url.present? %>
+                      <%= link_to interview.company_url,
+                          interview.company_url,
+                            target: "_blank",
+                          rel: "noopener",
+                          class: "text-decoration-none" %>
+                    <% else %>
+                      <span class="text-muted">—</span>
+                    <% end %>
+                  </td>
+                  <td><%= interview.role.presence || "—" %></td>
+                  <td>
+                    <% if interview.job_description.present? %>
+                      <%= truncate(interview.job_description, length: 80) %>
+                    <% else %>
+                      <span class="text-muted">—</span>
+                    <% end %>
+                  </td>
+                  <td><%= l(interview.created_at.to_date) %></td>
+                </tr>
+              <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <p class="text-muted mb-0">No interviews found for this user.</p>
+        <% end %>
+      </div>
+    </div>
+
   </div>
 
   <div class="col-lg-4">

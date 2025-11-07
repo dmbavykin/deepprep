@@ -8,6 +8,7 @@ module Admin
 
     def show
       @subscriptions = @user.subscriptions.order(created_at: :desc)
+      @interviews = @user.interviews.last(10)
     end
 
 
