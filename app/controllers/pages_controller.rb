@@ -5,4 +5,6 @@ class PagesController < ApplicationController
   def pricing
     @product = StripeProduct.active.last
   end
+
+  def privacy_policy; end
 end

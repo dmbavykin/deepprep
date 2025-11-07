@@ -1,0 +1,17 @@
+<footer class="py-4 bg-light border-top mt-auto">
+  <div class="container small">
+    <div class="row align-items-center">
+      <!-- Left column -->
+      <div class="col-md-6 text-center text-md-start mb-3 mb-md-0 text-muted">
+        © <%= Time.current.year %> <strong>DeepPrep.ai</strong> — Built by engineers for engineers
+      </div>
+
+      <!-- Right column -->
+      <div class="col-md-6 text-center text-md-end">
+        <%= link_to "Privacy Policy", privacy_policy_path, class: "text-muted text-decoration-none me-3" %>
+
+        <%#= link_to "Contact", "mailto:privacy@deepprep.ai", class: "text-muted text-decoration-none" %>
+      </div>
+    </div>
+  </div>
+</footer>

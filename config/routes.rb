@@ -16,6 +16,7 @@ Rails.application.routes.draw do
   root "pages#home"
 
   get :pricing, to: "pages#pricing", as: :pricing
+  get :privacy_policy, to: "pages#privacy_policy", as: :privacy_policy
 
   resources :interviews, except: %i[edit update] do
     resources :practice_sessions, only: %i[create show destroy] do
