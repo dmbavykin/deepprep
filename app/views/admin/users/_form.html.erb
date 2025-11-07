@@ -1,0 +1,41 @@
+<%= form_with model: [:admin, @user], class: "needs-validation", data: { turbo: true } do |f| %>
+  <%= render "errors", object: @user %>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="form-floating">
+        <%= f.email_field :email, class: "form-control", placeholder: "Email", required: true %>
+        <label>Email</label>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="form-floating">
+        <%= f.password_field :password, class: "form-control", placeholder: "Password", autocomplete: "new-password" %>
+        <label>Password</label>
+        <% if @user.persisted? %>
+          <div class="form-text">Leave blank to keep the current password.</div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="form-floating">
+        <%= f.password_field :password_confirmation, class: "form-control", placeholder: "Confirm password", autocomplete: "new-password" %>
+        <label>Password confirmation</label>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="form-check">
+        <%= f.check_box :admin, class: "form-check-input", id: "user_admin" %>
+        <label class="form-check-label" for="user_admin">Admin</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 d-flex gap-2">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Cancel", @user.persisted? ? admin_user_path(@user) : admin_users_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

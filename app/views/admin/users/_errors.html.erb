@@ -1,0 +1,10 @@
+<% if object && object.errors.any? %>
+  <div class="alert alert-danger">
+    <h6 class="mb-2">Please fix the following <%= pluralize(object.errors.count, "error") %>:</h6>
+    <ul class="mb-0">
+      <% object.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
