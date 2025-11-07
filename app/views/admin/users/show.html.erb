@@ -26,6 +26,11 @@
           <dt class="col-sm-3">Created</dt>
           <dd class="col-sm-9"><%= l(@user.created_at, format: :long) %></dd>
 
+          <% if @user.confirmed_at.present? %>
+            <dt class="col-sm-3">Confirmed</dt>
+            <dd class="col-sm-9"><%= l(@user.confirmed_at, format: :long) %></dd>
+          <% end %>
+
           <dt class="col-sm-3">Updated</dt>
           <dd class="col-sm-9"><%= l(@user.updated_at, format: :long) %></dd>
         </dl>
