@@ -107,11 +107,20 @@
                 <tr>
                   <td>
                     <% if interview.company_url.present? %>
-                      <%= link_to interview.company_url,
-                          interview.company_url,
-                            target: "_blank",
-                          rel: "noopener",
-                          class: "text-decoration-none" %>
+                      <% begin %>
+                        <% uri = URI.parse(interview.company_url) %>
+                        <% if uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS) %>
+                          <%= link_to uri.host || uri.to_s,
+                                      uri.to_s,
+                                      target: "_blank",
+                                      rel: "noopener",
+                                      class: "text-decoration-none" %>
+                        <% else %>
+                          <span class="text-muted">Invalid URL</span>
+                        <% end %>
+                      <% rescue URI::InvalidURIError %>
+                        <span class="text-muted">Invalid URL</span>
+                      <% end %>
                     <% else %>
                       <span class="text-muted">—</span>
                     <% end %>
