@@ -5,12 +5,29 @@
       <%= render partial: "shared/gtm" %>
     <% end %>
 
-    <title><%= content_for(:title) || "Deepprep" %></title>
+    <title>
+      <%= content_for?(:title) ? yield(:title) : "AI Mock Interview Platform for Software Engineers | DeepPrep.ai" %>
+    </title>
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
+
+    <meta name="description" content="<%= content_for?(:meta_description) ? yield(:meta_description) : 'DeepPrep is an AI interview practice tool for software engineers. Generate tailored questions and receive instant AI interview feedback. Try your first session free.' %>">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+
+    <link rel="canonical" href="https://deepprep.ai/">
+
+    <meta property="og:title" content="<%= content_for?(:title) ? yield(:title) : 'AI Mock Interview Platform for Software Engineers | DeepPrep.ai' %>">
+    <meta property="og:description" content="<%= content_for?(:meta_description) ? yield(:meta_description) : 'Practice interviews with AI. Tailored questions + instant feedback.' %>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://deepprep.ai/">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= content_for?(:title) ? yield(:title) : 'AI Mock Interview Platform for Software Engineers' %>">
+    <meta name="twitter:description" content="<%= content_for?(:meta_description) ? yield(:meta_description) : 'Practice with AI — contextual questions, instant feedback, no pressure.' %>">
 
     <%= yield :head %>
 
