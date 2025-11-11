@@ -1,9 +1,13 @@
 <div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
+  <div class="row justify-content-center align-items-center">
+    <div class="col-md-6 col-lg-5 mb-4 mb-lg-0">
       <div class="card shadow-sm border-0">
         <div class="card-body p-4">
-          <h2 class="text-center fw-bold mb-4">Create your account</h2>
+          <h2 class="text-center fw-bold mb-2">Start free - your first AI interview awaits</h2>
+          <p class="text-center text-muted mb-4">
+            Create a free account and get one AI-generated interview session.<br>
+            No credit card required.
+          </p>
 
           <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
             <%= render "devise/shared/error_messages", resource: resource %>
@@ -29,7 +33,7 @@
               <%= f.password_field :password,
                                    autocomplete: "new-password",
                                    class: "form-control form-control-lg",
-                                   placeholder: "••••••••" %>
+                                   placeholder: "Create a password" %>
             </div>
 
             <!-- Password confirmation -->
@@ -43,7 +47,7 @@
 
             <!-- Submit -->
             <div class="d-grid mb-3">
-              <%= f.submit "Sign up", class: "btn btn-primary btn-lg" %>
+              <%= f.submit "Create Free Account", class: "btn btn-primary btn-lg" %>
             </div>
           <% end %>
 
@@ -53,7 +57,36 @@
               <%= link_to "Log in", new_user_session_path, class: "fw-semibold text-decoration-none" %>
             </p>
           </div>
+
+          <hr class="my-4">
+
+          <div class="text-center small text-muted">
+            <p class="fw-semibold mb-2">What you’ll get for free:</p>
+            <ul class="list-unstyled mb-3">
+              <li>✅ 1 AI-generated mock interview</li>
+              <li>✅ Practice realistic role-specific questions</li>
+              <li>✅ Upgrade anytime for unlimited sessions</li>
+            </ul>
+            <p class="mb-0">
+              DeepPrep is built for engineers who want structured, stress-free interview practice.
+            </p>
+          </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Right side info panel for larger screens -->
+    <div class="col-lg-5 d-none d-lg-block">
+      <div class="ps-4">
+        <h4 class="fw-bold mb-3">Why join DeepPrep?</h4>
+        <p class="text-muted">
+          DeepPrep helps software engineers prepare smarter for technical interviews using AI-powered feedback and real-world question sets.
+        </p>
+        <ul class="list-unstyled text-muted small mb-4">
+          <li class="mb-2">💬 Get personalized AI feedback on your answers</li>
+          <li class="mb-2">🎯 Focus on your weak areas through progress tracking</li>
+          <li class="mb-2">🚀 Join engineers leveling up their interview skills with AI</li>
+        </ul>
       </div>
     </div>
   </div>
