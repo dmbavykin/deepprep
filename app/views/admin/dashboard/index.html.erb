@@ -36,3 +36,76 @@
     </div>
   </div>
 </div>
+
+
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Recent Stripe Checkout Sessions</h5>
+
+    <% if @stripe_checkout_sessions&.data&.any? %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+          <tr>
+            <th>Session ID</th>
+            <th>Customer Email</th>
+            <th>Amount</th>
+            <th>Currency</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+          </thead>
+          <tbody>
+          <% @stripe_checkout_sessions.data.each do |session| %>
+            <tr>
+              <td>
+                <%= link_to session.id,
+                            "https://dashboard.stripe.com/#{Rails.env.production? ? '' : 'test/'}checkout/sessions/#{session.id}",
+                            target: "_blank",
+                            rel: "noopener",
+                            class: "text-decoration-none" %>
+              </td>
+
+              <td>
+                <%= session.customer_email.presence || session.customer.presence || "—" %>
+              </td>
+
+              <td>
+                <% if session.amount_total %>
+                  <%= number_to_currency(session.amount_total / 100.0, unit: "") %>
+                <% else %>
+                  —
+                <% end %>
+              </td>
+
+              <td class="text-uppercase"><%= session.currency || "—" %></td>
+
+              <td>
+                <% badge_class =
+                     case session.status
+                     when "open" then "bg-warning text-dark"
+                     when "complete" then "bg-success"
+                     when "expired" then "bg-secondary"
+                     else "bg-light text-muted"
+                     end
+                %>
+                <span class="badge <%= badge_class %>"><%= session.status.capitalize %></span>
+              </td>
+
+              <td>
+                <% if session.created %>
+                  <%= Time.at(session.created).strftime("%Y-%m-%d %H:%M") %>
+                <% else %>
+                  —
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-muted mb-0">No active checkout sessions found.</p>
+    <% end %>
+  </div>
+</div>
