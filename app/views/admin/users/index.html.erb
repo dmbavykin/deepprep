@@ -12,6 +12,7 @@
         <th>Role</th>
         <th>Created</th>
         <th>Confirmed</th>
+        <th>Last Sign In at</th>
         <th class="text-end">Actions</th>
       </tr>
       </thead>
@@ -28,6 +29,7 @@
           </td>
           <td><%= l(user.created_at, format: :short) %></td>
           <td><%= user.confirmed_at.present? ? l(user.confirmed_at, format: :short) : "No" %></td>
+          <td><%= user.last_sign_in_at.present? ? l(user.last_sign_in_at, format: :short) : "No" %></td>
           <td class="text-end">
             <div class="btn-group">
               <%= link_to "Show", admin_user_path(user), class: "btn btn-sm btn-outline-secondary" %>
