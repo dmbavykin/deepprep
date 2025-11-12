@@ -4,7 +4,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable,
          :confirmable, :trackable,
-         :omniauthable, omniauth_providers: [:google_oauth2]
+         :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
   has_many :interviews, dependent: :destroy
   has_many :subscriptions, dependent: :destroy
@@ -13,7 +13,6 @@ class User < ApplicationRecord
     email = auth.info.email
     where("(provider = :provider AND uid = :uid) OR email = :email", provider: auth.provider, uid: auth.uid, email:)
       .first_or_create do |user|
-
       user.email = email
       user.provider = auth.provider
       user.uid = auth.uid
