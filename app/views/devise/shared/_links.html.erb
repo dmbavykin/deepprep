@@ -42,7 +42,7 @@
   <% end %>
 
   <%# --- OAuth providers --- %>
-  <% if devise_mapping.omniauthable? %>
+  <% if devise_mapping.omniauthable? && false %>
     <div class="mt-3">
       <% resource_class.omniauth_providers.each do |provider| %>
         <%= button_to "Sign in with #{OmniAuth::Utils.camelize(provider)}",
