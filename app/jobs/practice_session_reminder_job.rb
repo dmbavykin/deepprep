@@ -9,4 +9,3 @@ class PracticeSessionReminderJob < ApplicationJob
     end
   end
 end
-
