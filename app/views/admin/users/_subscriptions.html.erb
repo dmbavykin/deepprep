@@ -1,0 +1,52 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Subscriptions</h5>
+
+    <% if @subscriptions.any? %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+          <tr>
+            <th>Stripe ID</th>
+            <th>Status</th>
+            <th>Period</th>
+            <th>Cancel at</th>
+            <th>Canceled at</th>
+            <th>Created</th>
+          </tr>
+          </thead>
+          <tbody>
+          <% @subscriptions.each do |sub| %>
+            <tr>
+              <td><code><%= sub.stripe_subscription_id %></code></td>
+              <td>
+                <% badge_class =
+                     case sub.status
+                     when "active" then "bg-success"
+                     when "trialing" then "bg-info"
+                     when "canceled", "unpaid", "past_due" then "bg-danger"
+                     else "bg-secondary"
+                     end
+                %>
+                <span class="badge <%= badge_class %>"><%= sub.status.humanize %></span>
+              </td>
+              <td>
+                <% if sub.current_period_start && sub.current_period_end %>
+                  <%= l(sub.current_period_start.to_date) %> → <%= l(sub.current_period_end.to_date) %>
+                <% else %>
+                  —
+                <% end %>
+              </td>
+              <td><%= sub.cancel_at ? l(sub.cancel_at.to_date) : "—" %></td>
+              <td><%= sub.canceled_at ? l(sub.canceled_at.to_date) : "—" %></td>
+              <td><%= l(sub.created_at.to_date) %></td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-muted mb-0">No subscriptions found for this user.</p>
+    <% end %>
+  </div>
+</div>

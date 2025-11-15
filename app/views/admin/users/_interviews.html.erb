@@ -1,0 +1,59 @@
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Interviews</h5>
+
+    <% if @interviews.any? %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+          <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Job Description</th>
+            <th>Created</th>
+            <th></th>
+          </tr>
+          </thead>
+          <tbody>
+          <% @interviews.each do |interview| %>
+            <tr>
+              <td>
+                <% if interview.company_url.present? %>
+                  <% begin %>
+                    <% uri = URI.parse(interview.company_url) %>
+                    <% if uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS) %>
+                      <%= link_to uri.host || uri.to_s,
+                                  uri.to_s,
+                                  target: "_blank",
+                                  rel: "noopener",
+                                  class: "text-decoration-none" %>
+                    <% else %>
+                      <span class="text-muted">Invalid URL</span>
+                    <% end %>
+                  <% rescue URI::InvalidURIError %>
+                    <span class="text-muted">Invalid URL</span>
+                  <% end %>
+                <% else %>
+                  <span class="text-muted">—</span>
+                <% end %>
+              </td>
+              <td><%= interview.role.presence || "—" %></td>
+              <td>
+                <% if interview.job_description.present? %>
+                  <%= truncate(interview.job_description, length: 80) %>
+                <% else %>
+                  <span class="text-muted">—</span>
+                <% end %>
+              </td>
+              <td><%= l(interview.created_at.to_date) %></td>
+              <td><%= link_to "Show", admin_user_interview_path(interview.user_id, interview.id), class: "btn btn-sm btn-outline-primary" %></td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-muted mb-0">No interviews found for this user.</p>
+    <% end %>
+  </div>
+</div>

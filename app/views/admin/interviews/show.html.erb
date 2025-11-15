@@ -1,0 +1,94 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Interview — <%= @user.email %></h3>
+  <%= link_to "Back to User", admin_user_path(@user), class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h5 class="card-title mb-1"><%= @interview.role %></h5>
+
+        <%# Safe Company URL %>
+        <% begin %>
+          <% uri = URI.parse(@interview.company_url) %>
+          <% if uri.is_a?(URI::HTTPS) %>
+            <small>
+              <%= link_to uri.host, uri.to_s,
+                          target: "_blank", rel: "noopener",
+                          class: "text-decoration-none" %>
+            </small>
+          <% else %>
+            <small class="text-muted">Invalid URL</small>
+          <% end %>
+        <% rescue URI::InvalidURIError %>
+          <small class="text-muted">Invalid URL</small>
+        <% end %>
+      </div>
+
+      <small class="text-muted">
+        Created: <%= l(@interview.created_at, format: :short) %>
+      </small>
+    </div>
+
+    <% if @interview.job_description.present? %>
+      <div class="mt-3">
+        <h6>Job Description</h6>
+        <p class="text-muted"><%= simple_format(@interview.job_description) %></p>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Practice Sessions</h5>
+
+    <% if @interview.practice_sessions.any? %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>State</th>
+            <th>Score</th>
+            <th>Prompt Tokens</th>
+            <th>Completion Tokens</th>
+            <th>Created</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <% @interview.practice_sessions.order(created_at: :desc).each do |ps| %>
+            <tr>
+              <td><strong><%= ps.id %></strong></td>
+
+              <td>
+                <% badge_class =
+                     case ps.state_before_type_cast
+                     when 1 then "bg-secondary"   # ready
+                     when 2 then "bg-info"        # in_progress
+                     when 3 then "bg-success"     # completed
+                     else "bg-dark" # pending
+                     end
+                %>
+                <span class="badge <%= badge_class %>">
+                  <%= ps.state %>
+                </span>
+              </td>
+
+              <td><%= ps.score || "—" %></td>
+              <td><%= ps.prompt_tokens %></td>
+              <td><%= ps.completion_tokens %></td>
+              <td><%= l(ps.created_at, format: :short) %></td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+
+    <% else %>
+      <p class="text-muted mb-0">No practice sessions found.</p>
+    <% end %>
+  </div>
+</div>

@@ -36,6 +36,8 @@ Rails.application.routes.draw do
   namespace :admin do
     root to: "dashboard#index"
 
-    resources :users
+    resources :users do
+      resources :interviews, only: :show
+    end
   end
 end
