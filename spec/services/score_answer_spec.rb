@@ -1,9 +1,10 @@
 # frozen_string_literal: true
+require "rails_helper"
 
 RSpec.describe ScoreAnswer, type: :service do
   let(:user) { create(:user, :confirmed) }
   let(:interview) { create(:interview, user:) }
-  let(:practice_session) { create(:practice_session, interview:) }
+  let(:practice_session) { create(:practice_session, :ready, interview:) }
   let(:question) { create(:interview_question, :answered, practice_session:) }
   let!(:answer) { create(:question_answer, interview_question: question) }
 
@@ -13,20 +14,38 @@ RSpec.describe ScoreAnswer, type: :service do
     allow(Openai::ScoreAnswer).to receive(:call).and_return({ score: 88, feedback: "Strong structure and clarity" })
   end
 
-  context "when question is answered" do
+  context "when the question is answered" do
     it "calls Openai::ScoreAnswer with correct arguments" do
       expect(Openai::ScoreAnswer).to receive(:call).with(interview, practice_session, question)
-
       service.call
     end
 
-    it "updates the answer with score and feedback" do
+    it "updates the answer with score and feedback and marks question as scored" do
       service.call
 
       answer.reload
+      question.reload
+
       expect(answer.score).to eq(88)
       expect(answer.feedback).to eq("Strong structure and clarity")
-      expect(question.reload).to be_scored
+      expect(question).to be_scored
+    end
+
+    context "when all questions become scored" do
+      it "marks the practice_session as completed" do
+        # Only one question in session => should complete after scoring
+        service.call
+        expect(practice_session.reload).to be_completed
+      end
+    end
+
+    context "when not all questions are scored yet" do
+      let!(:other_question) { create(:interview_question, :answered, practice_session:) }
+
+      it "does not mark practice_session as completed" do
+        service.call
+        expect(practice_session.reload).to be_in_progress
+      end
     end
   end
 
@@ -39,9 +58,7 @@ RSpec.describe ScoreAnswer, type: :service do
     end
 
     it "does not modify the answer" do
-      expect {
-        service.call
-      }.not_to change { answer.reload.score }
+      expect { service.call }.not_to change { answer.reload.score }
     end
   end
 end
