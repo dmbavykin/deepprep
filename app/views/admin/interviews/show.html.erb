@@ -73,7 +73,7 @@
           <tbody>
           <% @interview.practice_sessions.order(created_at: :desc).each do |ps| %>
             <tr>
-              <td><strong><%= ps.id %></strong></td>
+              <td><%= link_to ps.id, admin_user_interview_practice_session_path(@interview.user_id, @interview.id, ps.id), class: 'btn btn-link' %></td>
 
               <td>
                 <% badge_class =

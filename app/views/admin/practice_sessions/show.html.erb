@@ -1,0 +1,235 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">
+    Practice Session — <%= @user.email %>
+  </h3>
+
+  <div class="d-flex gap-2">
+    <%= link_to "Back to Interview",
+                admin_user_interview_path(@user, @interview),
+                class: "btn btn-outline-secondary" %>
+    <%= link_to "Back to User",
+                admin_user_path(@user),
+                class: "btn btn-outline-secondary" %>
+  </div>
+</div>
+
+<%# ---------------------------------------------------------------------- %>
+<%# PRACTICE SESSION SUMMARY %>
+<%# ---------------------------------------------------------------------- %>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+
+    <h5 class="mb-3">Session Overview</h5>
+
+    <div class="row g-3">
+      <div class="col-md-3">
+        <strong>Session ID:</strong> <%= @practise_session.id %>
+      </div>
+
+      <div class="col-md-3">
+        <strong>State:</strong>
+        <% state_color =
+             case @practise_session.state
+             when "completed"   then "success"
+             when "in_progress" then "primary"
+             when "ready"       then "info"
+             when "pending"     then "warning"
+             else "secondary"
+             end
+        %>
+        <span class="badge bg-<%= state_color %>">
+          <%= @practise_session.state.humanize %>
+        </span>
+      </div>
+
+      <div class="col-md-3">
+        <strong>Score:</strong> <%= @practise_session.score || "—" %>
+      </div>
+
+      <div class="col-md-3">
+        <strong>Created:</strong> <%= l(@practise_session.created_at, format: :short) %>
+      </div>
+
+      <div class="col-md-3">
+        <strong>Prompt Tokens:</strong> <%= @practise_session.prompt_tokens %>
+      </div>
+
+      <div class="col-md-3">
+        <strong>Completion Tokens:</strong> <%= @practise_session.completion_tokens %>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<%# ---------------------------------------------------------------------- %>
+<%# INTERVIEW CONTEXT %>
+<%# ---------------------------------------------------------------------- %>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+
+    <h5 class="mb-3">Interview Context</h5>
+
+    <p class="mb-2">
+      <strong>Role:</strong> <%= @interview.role %>
+    </p>
+
+    <% if @interview.company_url.present? %>
+      <% begin %>
+        <% uri = URI.parse(@interview.company_url) %>
+        <% if uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS) %>
+          <p class="mb-2">
+            <strong>Company:</strong>
+            <%= link_to uri.host, uri.to_s,
+                        target: "_blank",
+                        rel: "noopener",
+                        class: "text-decoration-none" %>
+          </p>
+        <% end %>
+      <% rescue %>
+        <p class="text-muted mb-2">Company URL Invalid</p>
+      <% end %>
+    <% end %>
+
+    <%# Collapsible Job Description %>
+    <% if @interview.job_description.present? %>
+      <details class="mt-3">
+        <summary class="text-muted small fw-semibold">View Job Description</summary>
+        <div class="mt-2 p-3 bg-light rounded border small text-muted">
+          <%= simple_format(@interview.job_description) %>
+        </div>
+      </details>
+    <% end %>
+
+  </div>
+</div>
+
+<%# ---------------------------------------------------------------------- %>
+<%# QUESTIONS & ANSWERS TABLE %>
+<%# ---------------------------------------------------------------------- %>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+
+    <h5 class="card-title mb-3">Questions & Answers</h5>
+
+    <% questions = @practise_session.interview_questions.includes(:question_answer).order(:created_at) %>
+
+    <% if questions.any? %>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+          <tr>
+            <th style="width: 30%">Question</th>
+            <th style="width: 25%">Answer</th>
+            <th style="width: 10%" class="text-center">Score</th>
+            <th style="width: 35%">Feedback</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <% questions.each_with_index do |q, idx| %>
+            <% qa = q.question_answer %>
+
+            <tr>
+              <%# Question text %>
+              <td>
+                <strong class="text-muted">Q<%= idx + 1 %>:</strong>
+                <%= q.question.truncate(120) %>
+
+                <% if q.rationale.present? %>
+                  <details class="mt-2">
+                    <summary class="small text-muted">Rationale</summary>
+                    <p class="small text-muted mt-1 mb-0"><%= q.rationale %></p>
+                  </details>
+                <% end %>
+
+                <div class="mt-2 d-flex flex-wrap gap-2">
+                  <% if q.category.present? %>
+                    <span class="badge text-bg-secondary"><%= q.category.humanize %></span>
+                  <% end %>
+
+                  <% if q.difficulty.present? %>
+                    <% diff_color = { "easy" => "success", "medium" => "warning", "hard" => "danger" }[q.difficulty] || "secondary" %>
+                    <span class="badge bg-<%= diff_color %>"><%= q.difficulty.humanize %></span>
+                  <% end %>
+
+                  <% if q.topic.present? %>
+                    <span class="badge text-bg-light"><%= q.topic %></span>
+                  <% end %>
+                </div>
+              </td>
+
+              <%# Candidate Answer %>
+              <td>
+                <% if qa&.content.present? %>
+                  <details>
+                    <summary class="small text-muted fw-semibold cursor-pointer">
+                      <%= truncate(qa.content, length: 100) %>
+                    </summary>
+
+                    <div class="mt-2 p-2 bg-light rounded border small">
+                      <%= simple_format(qa.content, {}, sanitize: true) %>
+                    </div>
+                  </details>
+                <% else %>
+                  <span class="text-muted">—</span>
+                <% end %>
+              </td>
+
+
+              <%# Score %>
+              <td class="text-center">
+                <%= qa&.score || "—" %>
+              </td>
+
+              <%# Feedback %>
+              <td>
+                <% if qa&.feedback.present? && qa.feedback != {} %>
+
+                  <details>
+                    <summary class="small text-muted fw-semibold">View Feedback</summary>
+
+                    <% sections = {
+                      "strengths"   => "success",
+                      "weaknesses"  => "danger",
+                      "suggestions" => "info"
+                    } %>
+
+                    <div class="mt-3 p-3 bg-light rounded border small">
+
+                      <% sections.each do |name, color| %>
+                        <% next unless qa.feedback[name].present? %>
+                        <div class="alert alert-<%= color %>">
+                          <p class="fw-bold text-<%= color %> mb-1"><%= name.capitalize %>:</p>
+                          <ul class="ps-3 mb-0">
+                            <% qa.feedback[name].each do |item| %>
+                              <li><%= sanitize(item) %></li>
+                            <% end %>
+                          </ul>
+                        </div>
+                      <% end %>
+
+                    </div>
+                  </details>
+
+                <% else %>
+                  <span class="text-muted">—</span>
+                <% end %>
+              </td>
+            </tr>
+
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+
+    <% else %>
+      <p class="text-muted mb-0">No questions in this practice session.</p>
+    <% end %>
+
+  </div>
+</div>

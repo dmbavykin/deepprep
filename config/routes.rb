@@ -37,7 +37,9 @@ Rails.application.routes.draw do
     root to: "dashboard#index"
 
     resources :users do
-      resources :interviews, only: :show
+      resources :interviews, only: :show do
+        resources :practice_sessions, only: :show
+      end
     end
   end
 end
