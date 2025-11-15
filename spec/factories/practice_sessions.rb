@@ -2,7 +2,7 @@ FactoryBot.define do
   factory :practice_session do
     association :interview
     state { 0 }
-    score { rand(0..100) }
+    score {  }
     prompt_tokens { 0 }
     completion_tokens { 0 }
 
@@ -16,6 +16,10 @@ FactoryBot.define do
 
     trait :completed do
       state { 3 }
+    end
+
+    trait :with_score do
+      score { rand(0..100) }
     end
   end
 end

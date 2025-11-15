@@ -16,10 +16,19 @@ class ScoreAnswer
     answer.feedback = raw_data[:feedback]
     answer.save
     question.scored!
-    practice_session.completed! unless practice_session.interview_questions.where.not(state: :scored).exists?
+    complete_practice_session unless practice_session.interview_questions.where.not(state: :scored).exists?
   end
 
   private
 
   attr_reader :interview, :question, :practice_session, :answer
+
+  def complete_practice_session
+    practice_session.completed!
+    practice_session.update!(score: calculate_average_score)
+  end
+
+  def calculate_average_score
+    practice_session.interview_questions.joins(:question_answer).average("question_answers.score").to_i
+  end
 end

@@ -1,5 +1,4 @@
 # frozen_string_literal: true
-
 require "rails_helper"
 
 RSpec.describe ScoreAnswer, type: :service do
@@ -12,7 +11,8 @@ RSpec.describe ScoreAnswer, type: :service do
   subject(:service) { described_class.new(interview.id, question.id) }
 
   before do
-    allow(Openai::ScoreAnswer).to receive(:call).and_return({ score: 88, feedback: "Strong structure and clarity" })
+    allow(Openai::ScoreAnswer).to receive(:call)
+                                    .and_return({ score: 88, feedback: "Strong structure and clarity" })
   end
 
   context "when the question is answered" do
@@ -33,19 +33,36 @@ RSpec.describe ScoreAnswer, type: :service do
     end
 
     context "when all questions become scored" do
-      it "marks the practice_session as completed" do
-        # Only one question in session => should complete after scoring
+      it "marks the practice_session as completed and sets total score" do
         service.call
-        expect(practice_session.reload).to be_completed
+        practice_session.reload
+
+        expect(practice_session).to be_completed
+        expect(practice_session.score).to eq(88)
       end
     end
 
-    context "when not all questions are scored yet" do
-      let!(:other_question) { create(:interview_question, :answered, practice_session:) }
+    context "when multiple questions exist" do
+      let!(:other_question) { create(:interview_question, :scored, practice_session:) }
+      let!(:other_answer) { create(:question_answer, interview_question: other_question, score: 75) }
 
-      it "does not mark practice_session as completed" do
+      it "marks practice_session as completed and updates score once all are scored" do
+        service.call
+
+        practice_session.reload
+        expect(practice_session).to be_completed
+        expect(practice_session.score).to eq(81)
+      end
+    end
+
+    context "when multiple questions exist" do
+      let!(:other_question) { create(:interview_question, :scoring, practice_session:) }
+      let!(:other_answer) { create(:question_answer, interview_question: other_question) }
+
+      it "does not mark practice_session as completed until all are scored" do
         service.call
         expect(practice_session.reload).to be_in_progress
+        expect(practice_session.score).to be_nil
       end
     end
   end

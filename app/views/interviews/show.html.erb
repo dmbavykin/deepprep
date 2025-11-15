@@ -73,7 +73,7 @@
               </div>
               <div class="text-end">
                 <% if practice_session.completed? %>
-                  <span class="badge bg-success me-2">Score: <%= practice_session.avg_score ? "#{practice_session.avg_score.round(1)}%" : "N/A" %></span>
+                  <span class="badge bg-success me-2">Score: <%= practice_session.score ? "#{practice_session.score.round(1)}%" : "N/A" %></span>
                 <% end %>
 
                 <%= link_to "View",
