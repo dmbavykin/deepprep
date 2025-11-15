@@ -10,6 +10,7 @@
       <tr>
         <th>Email</th>
         <th>Role</th>
+        <th>Registered via</th>
         <th>Created</th>
         <th>Confirmed</th>
         <th>Last Sign In at</th>
@@ -27,6 +28,7 @@
               <span class="badge bg-secondary">User</span>
             <% end %>
           </td>
+          <td><%= user.provider.presence || 'email' %></td>
           <td><%= l(user.created_at, format: :short) %></td>
           <td><%= user.confirmed_at.present? ? l(user.confirmed_at, format: :short) : "No" %></td>
           <td><%= user.last_sign_in_at.present? ? l(user.last_sign_in_at, format: :short) : "No" %></td>
