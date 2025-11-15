@@ -34,9 +34,21 @@
     <% if @interview.job_description.present? %>
       <div class="mt-3">
         <h6>Job Description</h6>
-        <p class="text-muted"><%= simple_format(@interview.job_description) %></p>
+
+        <div data-controller="show-more">
+          <pre data-show-more-target="content"
+               class="p-3 bg-light rounded border small text-wrap text-muted"
+               style="white-space: pre-wrap;"><%= @interview.job_description %></pre>
+
+          <button data-action="click->show-more#toggle"
+                  data-show-more-target="button"
+                  class="btn btn-link btn-sm mt-2 d-none text-decoration-none">
+            Show more
+          </button>
+        </div>
       </div>
     <% end %>
+
   </div>
 </div>
 
