@@ -7,7 +7,7 @@ class PracticeSessionsController < ApplicationController
 
     if practice_session.save
       BuildQuestionsJob.perform_async(practice_session.interview_id, practice_session.id)
-      redirect_to interview_path(interview)
+      redirect_to interview_path(interview), notice: t("practice_sessions.create_notice")
     else
       redirect_to interview_path(interview), alert: "Something went wrong"
     end

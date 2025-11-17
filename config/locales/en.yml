@@ -29,3 +29,5 @@
 
 en:
   hello: "Hello world"
+  practice_sessions:
+    create_notice: "Your practice session is being prepared. The questions generation usually takes up to 30 seconds"

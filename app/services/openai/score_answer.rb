@@ -13,7 +13,7 @@ module Openai
 
     def call
       response = ::OpenAIClient.chat.completions.create(
-        model: "gpt-5-nano",
+        model: Openai::DEFAULT_MODEL,
         response_format: { type: "json_object" },
         messages: messages
       )
