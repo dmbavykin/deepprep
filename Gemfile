@@ -21,6 +21,8 @@ gem "openai", "~> 0.33.0"
 gem "httparty"
 gem "sidekiq", "~> 8.0"
 gem "redis", ">= 5.4.1"
+gem 'rack-attack'
+
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
