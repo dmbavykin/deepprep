@@ -106,3 +106,22 @@ Rack::Attack.blocklist("fail2ban-pentesters") do |req|
       path.include?(".php")
   end
 end
+
+
+# ---------------------------------------------------------
+# Logging for Rack::Attack
+# ---------------------------------------------------------
+
+ActiveSupport::Notifications.subscribe("rack.attack") do |name, start, finish, id, payload|
+  req = payload[:request]
+
+  Rails.logger.warn(
+    "[Rack::Attack] " \
+      "EVENT=#{payload[:match_type]} " \
+      "FILTER=#{payload[:match_discriminator]} " \
+      "IP=#{req.ip} " \
+      "METHOD=#{req.request_method} " \
+      "PATH=#{req.path} " \
+      "UA=#{req.user_agent}"
+  )
+end
