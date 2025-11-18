@@ -4,6 +4,7 @@ class PracticeSessionsController < ApplicationController
   def create
     interview = current_user.interviews.find(params[:interview_id])
     practice_session = interview.practice_sessions.build
+    authorize practice_session
 
     if practice_session.save
       BuildQuestionsJob.perform_async(practice_session.interview_id, practice_session.id)
