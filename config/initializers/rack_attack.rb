@@ -96,13 +96,15 @@ Rack::Attack.blocklist("fail2ban-pentesters") do |req|
   ) do
     path = req.path
 
-    path.include?("/etc/passwd")       ||
-      path.include?("/wp-")             ||
+    path.include?("/etc/passwd")         ||
+      path.include?("/wp-")              ||
       path.include?("server_info.php")   ||
       path.include?("phpinfo")           ||
       path.include?("test.php")          ||
       path.include?("app_dev.php")       ||
       path.include?(".php")              ||
+      path.include?("config")            ||
+      path.include?(".env")              ||
       path.include?(".git")
   end
 end
