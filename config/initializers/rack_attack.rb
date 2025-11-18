@@ -103,7 +103,8 @@ Rack::Attack.blocklist("fail2ban-pentesters") do |req|
       path.include?("phpinfo")           ||
       path.include?("test.php")          ||
       path.include?("app_dev.php")       ||
-      path.include?(".php")
+      path.include?(".php")              ||
+      path.include?(".git")
   end
 end
 
