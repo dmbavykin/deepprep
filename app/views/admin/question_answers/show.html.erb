@@ -1,0 +1,162 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">
+    Answer Review — <%= @user.email %>
+  </h3>
+
+  <div class="d-flex gap-2">
+    <%= link_to "Back to Practice Session",
+                admin_user_interview_practice_session_path(@user, @interview, @practice_session),
+                class: "btn btn-outline-secondary" %>
+
+    <%= link_to "Back to Interview",
+                admin_user_interview_path(@user, @interview),
+                class: "btn btn-outline-secondary" %>
+
+    <%= link_to "Back to User",
+                admin_user_path(@user),
+                class: "btn btn-outline-secondary" %>
+  </div>
+</div>
+
+
+<%# ---------------------------------------------------------------------- %>
+<%# QUESTION INFO %>
+<%# ---------------------------------------------------------------------- %>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+
+    <h5 class="card-title mb-3">Question</h5>
+
+    <p class="mb-2"><%= @answer.interview_question.question %></p>
+
+    <%# Metadata badges %>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <% q = @answer.interview_question %>
+
+      <% if q.category.present? %>
+        <span class="badge text-bg-secondary"><%= q.category.humanize %></span>
+      <% end %>
+
+      <% if q.difficulty.present? %>
+        <% diff_color = { "easy"=>"success", "medium"=>"warning", "hard"=>"danger" }[q.difficulty] || "secondary" %>
+        <span class="badge bg-<%= diff_color %>"><%= q.difficulty.humanize %></span>
+      <% end %>
+
+      <% if q.topic.present? %>
+        <span class="badge text-bg-light"><%= q.topic %></span>
+      <% end %>
+
+      <% if q.state.present? %>
+        <span class="badge text-bg-dark"><%= q.state.humanize %></span>
+      <% end %>
+    </div>
+
+    <% if q.rationale.present? %>
+      <details>
+        <summary class="small text-muted">Why this question?</summary>
+        <p class="small text-muted mt-2 mb-0"><%= q.rationale %></p>
+      </details>
+    <% end %>
+
+  </div>
+</div>
+
+
+<%# ---------------------------------------------------------------------- %>
+<%# ANSWER CONTENT %>
+<%# ---------------------------------------------------------------------- %>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+
+    <h5 class="card-title mb-3">Candidate Answer</h5>
+
+    <% if @answer.content.present? %>
+      <div class="p-3 bg-light rounded border small">
+        <%= simple_format(@answer.content, {}, sanitize: true) %>
+      </div>
+    <% else %>
+      <p class="text-muted">No answer submitted.</p>
+    <% end %>
+
+  </div>
+</div>
+
+
+<%# ---------------------------------------------------------------------- %>
+<%# SCORE + MANUAL RESCORE %>
+<%# ---------------------------------------------------------------------- %>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+
+    <h5 class="card-title mb-3">Score</h5>
+
+    <p>
+      <strong>Score:</strong>
+      <%= @answer.score.present? ? @answer.score : "—" %>
+    </p>
+
+    <% if @answer.interview_question.state.to_s != "scored" %>
+      <div class="alert alert-warning p-2">
+        This question appears <strong>unscored</strong>.
+        You may manually trigger scoring below.
+      </div>
+    <% end %>
+
+    <%= button_to "Rescore Answer",
+                  score_admin_user_interview_practice_session_answer_path(
+                    @user, @interview, @practice_session, @answer
+                  ),
+                  method: :post,
+                  class: "btn btn-primary",
+                  data: { turbo_confirm: "Are you sure you want to requeue this scoring job?" } %>
+
+  </div>
+</div>
+
+
+<%# ---------------------------------------------------------------------- %>
+<%# FEEDBACK JSON %>
+<%# ---------------------------------------------------------------------- %>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+
+    <h5 class="card-title mb-3">AI Feedback</h5>
+
+    <% if @answer.feedback.present? && @answer.feedback != {} %>
+      <details>
+        <summary class="small fw-semibold text-muted">View Full Feedback</summary>
+
+        <div class="mt-3 p-3 bg-light rounded border small">
+
+          <% sections = {
+            "strengths"   => "success",
+            "weaknesses"  => "danger",
+            "suggestions" => "info"
+          } %>
+
+          <% sections.each do |section, color| %>
+            <% next unless @answer.feedback[section].present? %>
+
+            <div class="alert alert-<%= color %>">
+              <p class="fw-bold text-<%= color %> mb-1"><%= section.capitalize %>:</p>
+              <ul class="ps-3 mb-0">
+                <% @answer.feedback[section].each do |point| %>
+                  <li><%= sanitize(point) %></li>
+                <% end %>
+              </ul>
+            </div>
+
+          <% end %>
+
+        </div>
+      </details>
+
+    <% else %>
+      <p class="text-muted mb-0">No feedback available.</p>
+    <% end %>
+  </div>
+</div>

@@ -40,6 +40,10 @@ Rails.application.routes.draw do
       resources :interviews, only: :show do
         resources :practice_sessions, only: :show do
           post :remind, on: :member
+
+          resources :answers, controller: :question_answers, only: %i[show] do
+            post :score, on: :member
+          end
         end
       end
     end

@@ -19,7 +19,7 @@ module Admin
     def set_variables
       @user = User.find(params[:user_id])
       @interview = @user.interviews.find(params[:interview_id])
-      @practise_session = @interview.practice_sessions.includes(interview_questions: :question_answer).find(params[:id])
+      @practice_session = @interview.practice_sessions.includes(interview_questions: :question_answer).find(params[:id])
     end
   end
 end

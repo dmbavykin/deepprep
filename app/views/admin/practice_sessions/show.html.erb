@@ -5,7 +5,7 @@
 
   <div class="d-flex gap-2">
     <%= button_to "Send reminder",
-                  remind_admin_user_interview_practice_session_path(@user, @interview, @practise_session),
+                  remind_admin_user_interview_practice_session_path(@user, @interview, @practice_session),
                 class: "btn btn-outline-primary" %>
     <%= link_to "Back to Interview",
                 admin_user_interview_path(@user, @interview),
@@ -27,13 +27,13 @@
 
     <div class="row g-3">
       <div class="col-md-3">
-        <strong>Session ID:</strong> <%= @practise_session.id %>
+        <strong>Session ID:</strong> <%= @practice_session.id %>
       </div>
 
       <div class="col-md-3">
         <strong>State:</strong>
         <% state_color =
-             case @practise_session.state
+             case @practice_session.state
              when "completed"   then "success"
              when "in_progress" then "primary"
              when "ready"       then "info"
@@ -42,24 +42,24 @@
              end
         %>
         <span class="badge bg-<%= state_color %>">
-          <%= @practise_session.state.humanize %>
+          <%= @practice_session.state.humanize %>
         </span>
       </div>
 
       <div class="col-md-3">
-        <strong>Score:</strong> <%= @practise_session.score || "—" %>
+        <strong>Score:</strong> <%= @practice_session.score || "—" %>
       </div>
 
       <div class="col-md-3">
-        <strong>Created:</strong> <%= l(@practise_session.created_at, format: :short) %>
+        <strong>Created:</strong> <%= l(@practice_session.created_at, format: :short) %>
       </div>
 
       <div class="col-md-3">
-        <strong>Prompt Tokens:</strong> <%= @practise_session.prompt_tokens %>
+        <strong>Prompt Tokens:</strong> <%= @practice_session.prompt_tokens %>
       </div>
 
       <div class="col-md-3">
-        <strong>Completion Tokens:</strong> <%= @practise_session.completion_tokens %>
+        <strong>Completion Tokens:</strong> <%= @practice_session.completion_tokens %>
       </div>
     </div>
 
@@ -118,7 +118,7 @@
 
     <h5 class="card-title mb-3">Questions & Answers</h5>
 
-    <% questions = @practise_session.interview_questions.includes(:question_answer).order(:created_at) %>
+    <% questions = @practice_session.interview_questions.includes(:question_answer).order(:created_at) %>
 
     <% if questions.any? %>
 
@@ -191,7 +191,9 @@
                     </summary>
 
                     <div class="mt-2 p-2 bg-light rounded border small">
-                      <%= simple_format(qa.content, {}, sanitize: true) %>
+                      <%= link_to admin_user_interview_practice_session_answer_path(@user, @interview, @practice_session, qa) do %>
+                        <%= simple_format(qa.content, {}, sanitize: true) %>
+                      <% end %>
                     </div>
                   </details>
                 <% else %>
