@@ -9,7 +9,7 @@ module Admin
     end
 
     def score
-      ScoreAnswerJob.perform_async(params[:interview_id], answer.interview_question_id)
+      ScoreAnswerJob.perform_async(params[:interview_id], @answer.interview_question_id)
     end
 
     private
