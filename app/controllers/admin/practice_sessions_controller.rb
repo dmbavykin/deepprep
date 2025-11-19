@@ -5,11 +5,11 @@ module Admin
     end
 
     def remind
-      if PracticeSessionMailer.reminder_email(@user, @practise_session).deliver_later
-        redirect_to admin_user_interview_practice_session_path(@user, @interview, @practise_session),
+      if PracticeSessionMailer.reminder_email(@user, @practice_session).deliver_later
+        redirect_to admin_user_interview_practice_session_path(@user, @interview, @practice_session),
                     success: "Email has been sent"
       else
-        redirect_to admin_user_interview_practice_session_path(@user, @interview, @practise_session),
+        redirect_to admin_user_interview_practice_session_path(@user, @interview, @practice_session),
                     alert: "Something went wrong"
       end
     end
