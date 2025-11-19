@@ -26,6 +26,7 @@ class ScoreAnswer
   def complete_practice_session
     practice_session.completed!
     practice_session.update!(score: calculate_average_score)
+    PracticeSessionMailer.report_email(practice_session.interview.user, practice_session).deliver_later
   end
 
   def calculate_average_score

@@ -1,0 +1,11 @@
+Your practice session report is ready 🎉
+
+Hi <%= @user.name.present? ? @user.name : @user.email %>,
+
+Your practice session for <%= @interview.role.presence || "your interview" %> has been completed.
+You practiced <%= @total_questions %> questions.
+
+View your full report:
+<%= @report_url %>
+
+Thanks for practicing with DeepPrep.ai!
