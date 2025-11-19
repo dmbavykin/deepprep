@@ -1,6 +1,6 @@
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
-  # :lockable, :timeoutable,  and :omniauthable
+  # :lockable, :timeoutable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable,
          :confirmable, :trackable,
@@ -8,6 +8,7 @@ class User < ApplicationRecord
 
   has_many :interviews, dependent: :destroy
   has_many :subscriptions, dependent: :destroy
+  has_many :support_requests, dependent: :destroy
 
   def self.from_omniauth(auth)
     email = auth.info.email

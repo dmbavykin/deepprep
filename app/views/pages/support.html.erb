@@ -1,0 +1,128 @@
+<div class="container py-5">
+  <div class="row mb-4">
+    <div class="col text-center">
+      <h1 class="fw-bold">Support & Feedback</h1>
+      <p class="text-muted">Have a question, found a bug, or want to request a feature? We're here to help.</p>
+    </div>
+  </div>
+
+  <div class="row g-5">
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h4 class="mb-3">Send us a message</h4>
+
+          <% if @support_request.errors.any? %>
+            <div class="alert alert-danger">
+              <h5 class="alert-heading">Please fix the following:</h5>
+              <ul class="mb-0">
+                <% @support_request.errors.full_messages.each do |msg| %>
+                  <li><%= msg %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <%= form_with model: @support_request, url: support_requests_path, local: true do |f| %>
+
+            <div class="mb-3">
+              <%= f.label :request_type, "Type of request", class: "form-label" %>
+              <%= f.select :request_type,
+                           SupportRequest.request_types.keys.map { [I18n.t("support_requests.request_types.#{_1}"), _1]},
+                           { prompt: "Choose one" },
+                           { class: "form-select" } %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :email, class: "form-label" %>
+              <%= f.email_field :email,
+                                class: "form-control",
+                                placeholder: "you@example.com",
+                                value: @support_request.email,
+                                readonly: current_user.present? %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :subject, class: "form-label" %>
+              <%= f.text_field :subject, class: "form-control", placeholder: "Short title" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :message, "Message", class: "form-label" %>
+              <%= f.text_area :message, class: "form-control", rows: 6,
+                              placeholder: "Describe your issue or idea in detail..." %>
+            </div>
+
+            <%= f.submit "Submit request", class: "btn btn-primary w-100" %>
+
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <h4 class="mb-3">Frequently Asked Questions</h4>
+      <div class="accordion" id="faqAccordion">
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapse1" aria-expanded="true">
+              How long does it take to generate questions?
+            </button>
+          </h2>
+          <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Usually up to 30 seconds depending on load and job description size.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapse2">
+              Why didn't my practice session generate questions?
+            </button>
+          </h2>
+          <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              This may happen if the job description has unsupported formatting or if the system
+              encounters a timeout. Try again or contact support.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapse3">
+              How do I cancel my subscription?
+            </button>
+          </h2>
+          <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              You can manage or cancel your subscription from
+              <%= link_to "your account settings", edit_user_registration_path %>.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapse4">
+              Can I request a feature?
+            </button>
+          </h2>
+          <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Absolutely - I welcome suggestions! Use the form to submit a feature request.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

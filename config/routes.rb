@@ -18,6 +18,7 @@ Rails.application.routes.draw do
 
   get :pricing, to: "pages#pricing", as: :pricing
   get :privacy_policy, to: "pages#privacy_policy", as: :privacy_policy
+  get :support, to: "pages#support", as: :support
 
   resources :interviews, except: %i[edit update] do
     resources :practice_sessions, only: %i[create show destroy] do
@@ -32,6 +33,7 @@ Rails.application.routes.draw do
   end
 
   resources :stripe_webhooks, only: :create
+  resources :support_requests, only: :create
 
   namespace :admin do
     root to: "dashboard#index"
