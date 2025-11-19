@@ -143,6 +143,22 @@
                 <strong class="text-muted">Q<%= idx + 1 %>:</strong>
                 <%= q.question.truncate(120) %>
 
+                <div class="col mt-2">
+                  <strong>State:</strong>
+                  <% state_color =
+                       case q.state
+                       when "scored"      then "success"
+                       when "scoring"     then "primary"
+                       when "answered"    then "info"
+                       when "pending"     then "warning"
+                       else "secondary"
+                       end
+                  %>
+                  <span class="badge bg-<%= state_color %>">
+                    <%= q.state.humanize %>
+                  </span>
+                </div>
+
                 <% if q.rationale.present? %>
                   <details class="mt-2">
                     <summary class="small text-muted">Rationale</summary>
