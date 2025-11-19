@@ -1,4 +1,10 @@
 class PracticeSessionMailerPreview < ActionMailer::Preview
+  def reminder_email
+    user = User.first || User.new(email: "test@example.com")
+    ps = PracticeSession.first || PracticeSession.new(id: 1, interview_id: 1)
+    PracticeSessionMailer.reminder_email(user, ps)
+  end
+
   def report_email
     user = User.first || User.new(email: "demo@example.com", name: "Demo User")
     practice_session = PracticeSession.includes(:interview, :interview_questions).first || build_fake_session
