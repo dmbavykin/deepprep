@@ -1,6 +1,24 @@
 class FetchCompanyData
+  CACHE_TTL = 24.hours
+
   def self.call(interview)
-    response = HTTParty.get(interview.company_url, headers: { "User-Agent" => "DeepPrepBot/1.0" }, timeout: 2)
+    url = interview.company_url.to_s.strip
+
+    Rails.cache.fetch(cache_key(interview.id), expires_in: CACHE_TTL) do
+      new(url).fetch
+    end
+  end
+
+  def self.cache_key(id)
+    "interview:company_data:#{id}"
+  end
+
+  def initialize(url)
+    @url = url
+  end
+
+  def fetch
+    response = HTTParty.get(@url, headers: { "User-Agent" => "DeepPrepBot/1.0" }, timeout: 2)
     html = Nokogiri::HTML(response.body)
     body = html.at("body")
     body.search("script, style, noscript, iframe, header, footer, nav, form, svg, button, input").remove
