@@ -118,9 +118,7 @@
 
     <h5 class="card-title mb-3">Questions & Answers</h5>
 
-    <% questions = @practice_session.interview_questions.includes(:question_answer).order(:created_at) %>
-
-    <% if questions.any? %>
+    <% if @practice_session.interview_questions.any? %>
 
       <div class="table-responsive">
         <table class="table table-hover align-middle">
@@ -134,7 +132,7 @@
           </thead>
 
           <tbody>
-          <% questions.each_with_index do |q, idx| %>
+          <% @practice_session.interview_questions.each_with_index do |q, idx| %>
             <% qa = q.question_answer %>
 
             <tr>

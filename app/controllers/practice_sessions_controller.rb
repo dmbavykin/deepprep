@@ -7,6 +7,7 @@ class PracticeSessionsController < ApplicationController
     authorize practice_session
 
     if practice_session.save
+      BuildQuestions.new(practice_session.interview_id, practice_session.id, warm_up: true).call
       BuildQuestionsJob.perform_async(practice_session.interview_id, practice_session.id)
       redirect_to interview_path(interview), notice: t("practice_sessions.create_notice")
     else
@@ -16,7 +17,7 @@ class PracticeSessionsController < ApplicationController
 
   def show
     @interview = current_user.interviews.find(params[:interview_id])
-    @practice_session = @interview.practice_sessions.includes(:interview_questions).find(params[:id])
+    @practice_session = @interview.practice_sessions.includes(interview_questions: :question_answer).find(params[:id])
   end
 
   def destroy

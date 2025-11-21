@@ -54,7 +54,7 @@
 
       <% if @interview.practice_sessions.any? %>
         <div class="list-group shadow-sm border-0">
-          <% @interview.practice_sessions.order(created_at: :desc).each do |practice_session| %>
+          <% @interview.practice_sessions.each do |practice_session| %>
             <div class="list-group-item d-flex justify-content-between align-items-center">
               <div>
                 <div class="fw-semibold"><%= practice_session.created_at.strftime("%b %d, %Y %H:%M") %></div>
