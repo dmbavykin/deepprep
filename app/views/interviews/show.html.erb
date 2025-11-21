@@ -44,12 +44,17 @@
       </div>
 
       <!-- Practice sessions section -->
+
       <div class="d-flex justify-content-between align-items-center mb-3">
         <h4 class="fw-semibold mb-0">Your Practice Sessions</h4>
-        <%= link_to "Start new practice session",
-                    interview_practice_sessions_path(@interview),
-                    class: "btn btn-primary",
-                    data: { turbo_method: :post } %>
+        <%= form_with url: interview_practice_sessions_path(@interview),
+                      method: :post,
+                      class: "d-inline" do |f| %>
+
+          <%= f.submit "Start new practice session",
+                       class: "btn btn-primary" %>
+
+        <% end %>
       </div>
 
       <% if @interview.practice_sessions.any? %>
