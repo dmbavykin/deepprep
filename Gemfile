@@ -45,7 +45,7 @@ group :development, :test do
   gem "ffaker"
   gem "vcr"
   gem "webmock"
-  gem 'bullet'
+  gem "bullet"
 end
 
 group :development do

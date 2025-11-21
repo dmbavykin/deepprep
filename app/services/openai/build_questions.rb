@@ -56,8 +56,8 @@ module Openai
     def standard_messages
       [
         *warm_up_messages,
-        { role: "assistant", content: JSON.generate({ questions: warm_up_questions })},
-        { role: "user", content: user_prompt_rest_questions}
+        { role: "assistant", content: JSON.generate({ questions: warm_up_questions }) },
+        { role: "user", content: user_prompt_rest_questions }
       ]
     end
 
