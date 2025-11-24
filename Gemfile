@@ -46,6 +46,7 @@ group :development, :test do
   gem "vcr"
   gem "webmock"
   gem "bullet"
+  gem 'sitemap_generator'
 end
 
 group :development do
