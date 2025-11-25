@@ -7,6 +7,7 @@ Allow: /
 # --- Block private or dynamic user-specific content ---
 Disallow: /subscriptions/
 Disallow: /support_requests/
+Disallow: /users/confirmation/new/
 
 # --- Block non-HTML assets Rails exposes (not needed to crawl) ---
 Disallow: /assets/

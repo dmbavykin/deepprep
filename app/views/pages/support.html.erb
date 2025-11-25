@@ -103,7 +103,11 @@
           <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
             <div class="accordion-body">
               You can manage or cancel your subscription from
-              <%= link_to "your account settings", edit_user_registration_path %>.
+              <% if user_signed_in? %>
+                <%= link_to "your account settings", edit_user_registration_path %>.
+              <% else %>
+                your account settings
+              <% end %>
             </div>
           </div>
         </div>
