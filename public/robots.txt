@@ -1,1 +1,27 @@
 # See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+
+User-agent: *
+# --- Allow public landing pages ---
+Allow: /
+
+# --- Block private or dynamic user-specific content ---
+Disallow: /subscriptions/
+Disallow: /support_requests/
+
+# --- Block non-HTML assets Rails exposes (not needed to crawl) ---
+Disallow: /assets/
+Disallow: /packs/
+
+# --- Allow the root favicon (important for SEO + bots) ---
+Allow: /favicon.ico
+
+# --- Block Rails internal endpoints (if any) ---
+Disallow: /sidekiq
+Disallow: /sidekiq/
+
+# --- Prevent indexing query params (optional, but cleaner SEO) ---
+Disallow: /*?*
+Disallow: /*utm_*
+
+# --- Sitemap (recommended) ---
+Sitemap: https://deepprep.ai/sitemap.xml
