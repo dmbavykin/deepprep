@@ -1,0 +1,136 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+
+      <div class="mb-4">
+        <h3 class="fw-bold mb-1"><%= @interview.role.presence || "Practice Session" %></h3>
+        <% if @interview.company_url.present? %>
+          <p class="text-muted mb-0">
+            Company:
+            <%=
+              begin
+                link_to URI(@interview.company_url).host, @interview.company_url,
+                        target: "_blank", rel: "noopener", class: "text-decoration-none"
+              rescue
+                link_to @interview.company_url, @interview.company_url,
+                        target: "_blank", rel: "noopener", class: "text-decoration-none"
+              end
+            %>
+          </p>
+        <% end %>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div class="small text-muted">
+<!--              Question <%#= @question.position %> of <%#= @practice_session.interview_questions.count %>-->
+            </div>
+
+            <div class="d-flex gap-2">
+              <% if @question.difficulty.present? %>
+                <% diff_color = { "easy"=>"success", "medium"=>"warning", "hard"=>"danger" }[@question.difficulty] || "secondary" %>
+                <span class="badge bg-<%= diff_color %>"><%= @question.difficulty %></span>
+              <% end %>
+
+              <% if @question.topic.present? %>
+                <span class="badge text-bg-light"><%= @question.topic %></span>
+              <% end %>
+
+              <% if @question.category.present? %>
+                <span class="badge text-bg-secondary"><%= @question.category %></span>
+              <% end %>
+            </div>
+          </div>
+
+          <h5 class="mb-4"><%= @question.question %></h5>
+
+          <% answer = @question.question_answer %>
+
+          <% if answer.present? %>
+            <div class="mb-4">
+              <p class="fw-semibold">Your Answer:</p>
+              <div class="p-3 bg-light rounded border">
+                <%= simple_format(answer.content, {}, sanitize: true) %>
+              </div>
+            </div>
+
+            <% if answer.feedback.present? %>
+              <div class="mb-4">
+                <p class="fw-semibold">Feedback:</p>
+
+                <% sections = {
+                  "strengths" => "success",
+                  "weaknesses" => "danger",
+                  "suggestions" => "info"
+                } %>
+
+                <% sections.each do |key, color| %>
+                  <% next unless answer.feedback[key].present? %>
+
+                  <div class="alert alert-<%= color %> mb-3">
+                    <p class="fw-semibold mb-2 text-<%= color %>"><%= key.capitalize %>:</p>
+                    <ul class="mb-0 ps-3">
+                      <% answer.feedback[key].each do |point| %>
+                        <li><%= sanitize(point) %></li>
+                      <% end %>
+                    </ul>
+                  </div>
+                <% end %>
+              </div>
+            <% end %>
+
+            <div class="d-flex justify-content-end">
+              <%= button_to "Next Question",
+                            next_interview_practice_session_questions_path(@interview, @practice_session),
+                            method: :post,
+                            data: { turbo: false },
+                            class: "btn btn-primary" %>
+            </div>
+          <% else %>
+
+            <% if @answer && @answer.errors.any? %>
+              <div class="alert alert-danger">
+                <h5 class="fw-bold mb-3">
+                  <%= pluralize(@answer.errors.count, "error") %> prevented this answer from being saved:
+                </h5>
+                <ul class="mb-0">
+                  <% @answer.errors.full_messages.each do |msg| %>
+                    <li><%= msg %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <%= form_for @answer,
+                         url: interview_practice_session_answers_path(@interview, @practice_session),
+                         method: :post do |f| %>
+
+              <%= f.hidden_field :interview_question_id, value: @question.id %>
+
+              <div class="mb-3">
+                <%= f.label :content, "Your Answer", class: "form-label fw-semibold" %>
+                <%= f.text_area :content,
+                                rows: 8,
+                                class: "form-control",
+                                placeholder: "Type your answer here…" %>
+              </div>
+
+              <div class="d-flex justify-content-end gap-2">
+                <%= link_to "Back to session",
+                            interview_practice_session_path(@interview, @practice_session),
+                            class: "btn btn-outline-secondary" %>
+                <%= f.submit "Submit Answer", class: "btn btn-primary" %>
+              </div>
+
+            <% end %>
+
+          <% end %>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

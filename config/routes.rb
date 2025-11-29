@@ -22,6 +22,9 @@ Rails.application.routes.draw do
 
   resources :interviews, except: %i[edit update] do
     resources :practice_sessions, only: %i[create show destroy] do
+      resources :questions, controller: :interview_questions, only: %i[show] do
+        post :next, on: :collection
+      end
       resources :answers, controller: :question_answers, only: %i[index create]
     end
   end
