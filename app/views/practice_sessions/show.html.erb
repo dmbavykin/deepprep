@@ -48,8 +48,8 @@
                         interview_path(@practice_session.interview_id),
                         class: "btn btn-outline-secondary" %>
 
-            <%= link_to "Start practice session",
-                        interview_practice_session_answers_path(@practice_session.interview_id, @practice_session),
+            <%= button_to "Continue practice session",
+                        next_interview_practice_session_questions_path(@interview, @practice_session),
                         class: "btn btn-primary" %>
 
             <% if @practice_session.state == "generating" %>
