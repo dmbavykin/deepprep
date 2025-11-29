@@ -7,9 +7,9 @@ class PracticeSessionsController < ApplicationController
     authorize practice_session
 
     if practice_session.save
-      BuildQuestions.new(practice_session.interview_id, practice_session.id, warm_up: true).call
-      BuildQuestionsJob.perform_async(practice_session.interview_id, practice_session.id)
-      redirect_to interview_path(interview), notice: t("practice_sessions.create_notice")
+      question = BuildQuestion.new(interview, practice_session).call
+      redirect_to interview_practice_session_question_path(interview, practice_session, question),
+                  notice: t("practice_sessions.create_notice")
     else
       redirect_to interview_path(interview), alert: "Something went wrong"
     end

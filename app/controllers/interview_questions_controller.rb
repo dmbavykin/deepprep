@@ -15,7 +15,7 @@ class InterviewQuestionsController < ApplicationController
 
     if @question
       redirect_to interview_practice_session_question_path(@interview, @practice_session, @question),
-                  success: 'Here is your next question'
+                  success: "Here is your next question"
     else
       redirect_to interview_practice_session_path(@interview, @practice_session),
                   notice: "You have answered all the questions"

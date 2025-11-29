@@ -18,16 +18,15 @@ class QuestionAnswersController < ApplicationController
     @answer = @question.build_question_answer(answer_params)
 
     if @answer.save
-      ScoreAnswerJob.perform_async(@interview.id, @question.id)
-      @question.answered!
+      AnswerProcessor.new(@interview, @practice_session, @question, @answer).call
       if @practice_session.interview_questions.pending.exists?
-        redirect_to interview_practice_session_answers_path(@interview, @practice_session),
-                    success: "Submitted answer is being scored! Here is next question"
+        redirect_to interview_practice_session_question_path(@interview, @practice_session, @question),
+                    success: "Your answer has been scored. Please check the feedback."
       else
         all_questions_answered_redirect
       end
     else
-      render :index, status: :unprocessable_entity
+      render "interview_questions/show", status: :unprocessable_entity
     end
   end
 
@@ -36,7 +35,7 @@ class QuestionAnswersController < ApplicationController
   def all_questions_answered_redirect
     redirect_to(
       interview_practice_session_path(@interview, @practice_session),
-      success: "You answered all the questions! It may take a minute to give a score for all of them."
+      success: "You answered all the questions! Here is the full report"
     )
   end
 

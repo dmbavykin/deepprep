@@ -1,9 +1,9 @@
 class ScoreAnswer
-  def initialize(interview_id, question_id)
-    @interview = Interview.find(interview_id)
-    @question = InterviewQuestion.find(question_id)
-    @practice_session = question.practice_session
-    @answer = @question.question_answer
+  def initialize(interview, practice_session, question, answer)
+    @interview = interview
+    @question = question
+    @practice_session = practice_session
+    @answer = answer
   end
 
   def call
@@ -16,7 +16,7 @@ class ScoreAnswer
     answer.feedback = raw_data[:feedback]
     answer.save
     question.scored!
-    complete_practice_session unless practice_session.interview_questions.where.not(state: :scored).exists?
+    complete_practice_session if practice_session.questions_limit_reached?
   end
 
   private
@@ -24,9 +24,8 @@ class ScoreAnswer
   attr_reader :interview, :question, :practice_session, :answer
 
   def complete_practice_session
-    practice_session.completed!
-    practice_session.update!(score: calculate_average_score)
-    PracticeSessionMailer.report_email(practice_session.interview.user, practice_session).deliver_later
+    practice_session.update!(score: calculate_average_score, state: :completed)
+    # PracticeSessionMailer.report_email(practice_session.interview.user, practice_session).deliver_later
   end
 
   def calculate_average_score
