@@ -56,6 +56,23 @@
               </div>
             </div>
 
+            <% if answer.score.present? %>
+              <div class="mb-4">
+                <p class="fw-semibold">Score:</p>
+                <% answer_score_color =
+                     case answer.score
+                     when 0..40 then "danger"
+                     when 50..70 then "warning"
+                     else "success"
+                     end
+                %>
+
+                <span class="badge bg-<%= answer_score_color %> fs-6 px-3 py-2">
+                  Score: <%= answer.score %> / 100
+                </span>
+              </div>
+            <% end %>
+
             <% if answer.feedback.present? %>
               <div class="mb-4">
                 <p class="fw-semibold">Feedback:</p>
