@@ -48,9 +48,11 @@
                         interview_path(@practice_session.interview_id),
                         class: "btn btn-outline-secondary" %>
 
-            <%= button_to "Continue practice session",
-                        next_interview_practice_session_questions_path(@interview, @practice_session),
-                        class: "btn btn-primary" %>
+            <% unless @practice_session.questions_limit_reached? %>
+              <%= button_to "Continue practice session",
+                          next_interview_practice_session_questions_path(@interview, @practice_session),
+                          class: "btn btn-primary" %>
+            <% end %>
 
             <% if @practice_session.state == "generating" %>
               <span class="ms-auto text-muted small d-flex align-items-center">

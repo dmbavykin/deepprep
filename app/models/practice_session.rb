@@ -13,6 +13,6 @@ class PracticeSession < ApplicationRecord
   end
 
     def questions_limit_reached?
-    interview_questions.count >= QUESTIONS_AMOUNT
+    interview_questions.size >= QUESTIONS_AMOUNT
   end
 end
