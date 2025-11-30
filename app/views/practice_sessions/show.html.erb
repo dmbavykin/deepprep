@@ -72,6 +72,29 @@
               </div>
             </div>
           <% end %>
+
+          <% if @practice_session.completed? %>
+            <% scores_by_cat = @practice_session.interview_questions
+                                                .joins(:question_answer)
+                                                .group(:category)
+                                                .average("question_answers.score") %>
+
+            <% radar_data = {
+              "technical"     => scores_by_cat["technical"]&.round(1) || 0,
+              "behavioral"    => scores_by_cat["behavioral"]&.round(1) || 0,
+              "company_fit"   => scores_by_cat["company_fit"]&.round(1) || 0
+            } %>
+
+            <div class="card shadow-sm border-0 mb-4"
+                 data-controller="practice-session"
+                 data-practice-session-radar-scores-value="<%= radar_data.to_json %>">
+              <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Category Strengths Overview</h5>
+                <canvas data-practice-session-target="radar" height="140"></canvas>
+              </div>
+            </div>
+          <% end %>
+
           <!-- CTA row -->
           <hr>
           <div class="mt-4 d-flex flex-wrap gap-2">
