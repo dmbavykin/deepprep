@@ -6,5 +6,7 @@ import { application } from "./application"
 
 import HelloController from "./hello_controller"
 import ShowMoreController from "./show_more_controller"
+import PracticeSessionController from "./practice_session_controller"
 application.register("hello", HelloController)
 application.register("show-more", ShowMoreController)
+application.register("practice-session", PracticeSessionController)

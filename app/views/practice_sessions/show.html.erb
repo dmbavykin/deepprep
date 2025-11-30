@@ -57,8 +57,23 @@
                 Final Score: <%= @practice_session.score %> / 100
               </span>
             </div>
+
+            <% scores   = @practice_session.interview_questions.joins(:question_answer).pluck("question_answers.score") %>
+            <% labels   = (1..scores.size).map { |i| "Q#{i}" } %>
+
+            <div class="card shadow-sm border-0 mb-4"
+                 data-controller="practice-session"
+                 data-practice-session-labels-value="<%= labels.to_json %>"
+                 data-practice-session-scores-value="<%= scores.to_json %>">
+
+              <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Performance Overview</h5>
+                <canvas data-practice-session-target="chart" height="120"></canvas>
+              </div>
+            </div>
           <% end %>
           <!-- CTA row -->
+          <hr>
           <div class="mt-4 d-flex flex-wrap gap-2">
             <%= link_to "Back to Interview",
                         interview_path(@practice_session.interview_id),

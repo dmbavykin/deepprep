@@ -21,7 +21,7 @@ class AnswerProcessor
 
   def safe_thread(&block)
     Thread.new do
-      ActiveRecord::Base.connection_pool.with_connection { block.call}
+      ActiveRecord::Base.connection_pool.with_connection { block.call }
     end
   end
 
