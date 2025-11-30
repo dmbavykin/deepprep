@@ -29,8 +29,16 @@ export default class extends Controller {
   }
 
   connect() {
-    if (this.hasChartTarget) this.renderBarChart()
-    if (this.hasRadarTarget) this.renderRadarChart()
+    this.element.addEventListener("toggle", () => {
+      if (this.chartInstance) return
+      if (this.hasChartTarget && this.chartTarget.offsetParent !== null) {
+        this.renderBarChart()
+      }
+
+      if (this.hasRadarTarget && this.radarTarget.offsetParent !== null) {
+        this.renderRadarChart()
+      }
+    })
   }
 
   renderBarChart() {
