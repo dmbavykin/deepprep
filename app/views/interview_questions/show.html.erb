@@ -52,7 +52,7 @@
             <div class="mb-4">
               <p class="fw-semibold">Your Answer:</p>
               <div class="p-3 bg-light rounded border">
-                <%= simple_format(answer.content, {}, sanitize: true) %>
+                <%= simple_format(h(answer.content)) %>
               </div>
             </div>
 

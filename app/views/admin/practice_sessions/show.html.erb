@@ -101,7 +101,7 @@
       <details class="mt-3">
         <summary class="text-muted small fw-semibold">View Job Description</summary>
         <div class="mt-2 p-3 bg-light rounded border small text-muted">
-          <%= simple_format(@interview.job_description) %>
+          <%= simple_format(h(@interview.job_description)) %>
         </div>
       </details>
     <% end %>
@@ -190,8 +190,8 @@
 
                     <div class="mt-2 p-2 bg-light rounded border small">
                       <%= link_to admin_user_interview_practice_session_answer_path(@user, @interview, @practice_session, qa) do %>
-                        <%= simple_format(qa.content, {}, sanitize: true) %>
-                      <% end %>
+                        <%= simple_format(h(qa.content)) %>
+                    <% end %>
                     </div>
                   </details>
                 <% else %>

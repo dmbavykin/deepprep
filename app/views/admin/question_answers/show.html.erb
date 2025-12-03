@@ -74,7 +74,7 @@
 
     <% if @answer.content.present? %>
       <div class="p-3 bg-light rounded border small">
-        <%= simple_format(@answer.content, {}, sanitize: true) %>
+        <%= simple_format(h(@answer.content)) %>
       </div>
     <% else %>
       <p class="text-muted">No answer submitted.</p>
