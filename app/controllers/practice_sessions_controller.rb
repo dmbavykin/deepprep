@@ -23,6 +23,7 @@ class PracticeSessionsController < ApplicationController
   def destroy
     interview = current_user.interviews.find(params[:interview_id])
     practice_session = interview.practice_sessions.find(params[:id])
+    authorize practice_session
 
     if practice_session.destroy
       redirect_to interview_path(interview), success: "Practice session has been deleted"

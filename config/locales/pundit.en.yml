@@ -5,3 +5,4 @@ en:
       new?: 'You cannot create more than 1 interview without an active subscription!'
     practice_session_policy:
       create?: 'You cannot create more than 1 practice session without an active subscription!'
+      delete?: 'You may have only 1 practice session without an active subscription!'
