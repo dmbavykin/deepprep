@@ -1,0 +1,99 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Support Requests</h3>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Email</th>
+        <th>Type</th>
+        <th>Subject</th>
+        <th>Status</th>
+        <th>Created</th>
+        <th class="text-end">Actions</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <% @support_requests.each do |sr| %>
+        <tr>
+          <td><%= sr.id %></td>
+
+          <td>
+            <% if sr.user %>
+              <%= link_to sr.user.email,
+                          admin_user_path(sr.user),
+                          class: "text-decoration-none" %>
+            <% else %>
+              <span class="text-muted">Guest</span>
+            <% end %>
+          </td>
+
+          <td><%= sr.email %></td>
+
+          <%# Request Type badge %>
+          <td>
+            <% type_label = sr.request_type.to_s.humanize %>
+            <span class="badge text-bg-secondary"><%= type_label %></span>
+          </td>
+
+          <td>
+            <%= link_to sr.subject.truncate(40),
+                        admin_support_request_path(sr),
+                        class: "text-decoration-none" %>
+          </td>
+
+          <%# Status badge %>
+          <td>
+            <% status_color = case sr.status
+                              when "open"       then "warning"
+                              when "in_progress" then "primary"
+                              when "resolved"   then "success"
+                              when "closed"     then "secondary"
+                              else "secondary"
+                              end %>
+
+            <span class="badge bg-<%= status_color %>">
+              <%= sr.status.humanize %>
+            </span>
+          </td>
+
+          <td><%= l(sr.created_at, format: :short) %></td>
+
+          <td class="text-end">
+            <div class="btn-group">
+              <%= link_to "View",
+                          admin_support_request_path(sr),
+                          class: "btn btn-sm btn-outline-primary" %>
+
+              <%= button_to "Delete",
+                            admin_support_request_path(sr),
+                            method: :delete,
+                            class: "btn btn-sm btn-outline-danger",
+                            form: { data: { turbo_confirm: "Delete support request ##{sr.id}?" } } %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+
+      <% if @support_requests.empty? %>
+        <tr>
+          <td colspan="8" class="text-center text-muted py-4">
+            No support requests found.
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<% if @pagy.present? %>
+  <div class="mt-3">
+    <%== @pagy.series_nav(:bootstrap) %>
+  </div>
+<% end %>

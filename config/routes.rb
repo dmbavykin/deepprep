@@ -40,6 +40,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root to: "dashboard#index"
+    resources :support_requests, only: %i[index show destroy]
 
     resources :users do
       resources :interviews, only: :show do
