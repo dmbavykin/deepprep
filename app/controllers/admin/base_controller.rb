@@ -1,6 +1,6 @@
 module Admin
   class BaseController < ApplicationController
-    # include Pagy::Backend
+    include Pagy::Method
 
     before_action :authenticate_user!
     before_action :require_admin!

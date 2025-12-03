@@ -3,7 +3,7 @@ module Admin
     before_action :set_user, only: %i[show edit update destroy]
 
     def index
-      @users = User.order(created_at: :desc)
+      @pagy, @users = pagy(:offset, User.order(created_at: :desc))
     end
 
     def show

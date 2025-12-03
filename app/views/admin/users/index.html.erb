@@ -34,13 +34,13 @@
           <td><%= user.last_sign_in_at.present? ? l(user.last_sign_in_at, format: :short) : "No" %></td>
           <td class="text-end">
             <div class="btn-group">
-              <%= link_to "Show", admin_user_path(user), class: "btn btn-sm btn-outline-secondary" %>
-              <%= link_to "Edit", edit_admin_user_path(user), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Show", admin_user_path(user), class: "btn  btn-outline-secondary m-1" %>
+              <%= link_to "Edit", edit_admin_user_path(user), class: "btn  btn-outline-primary m-1" %>
               <%= button_to "Delete",
                             admin_user_path(user),
                             method: :delete,
                             form: { data: { turbo_confirm: "Delete #{user.email}? This cannot be undone." } },
-                            class: "btn btn-sm btn-outline-danger" unless current_user == user %>
+                            class: "btn  btn-outline-danger m-1" unless current_user == user %>
             </div>
           </td>
         </tr>
@@ -52,5 +52,11 @@
       <% end %>
       </tbody>
     </table>
+
+    <% if @users.present? %>
+      <div class="d-flex justify-content-center my-4">
+        <%== @pagy.series_nav(:bootstrap) %>
+      </div>
+    <% end %>
   </div>
 </div>
