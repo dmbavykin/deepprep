@@ -20,11 +20,9 @@ class Rack::Attack
     /server_info.php
     /admin/server_info.php
     /phpinfo
-    /wp-login.php
-    /wp-admin
+    /wp-
     /test.php
-    /app_dev.php
-    /app_dev.php/_profiler/phpinfo
+    /app_dev
   ]
 
   blocklist("block_php_scanners") do |req|
