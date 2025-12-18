@@ -18,7 +18,6 @@ Allow: /favicon.ico
 
 # --- Block Rails internal endpoints (if any) ---
 Disallow: /sidekiq
-Disallow: /sidekiq/
 
 # --- Prevent indexing query params (optional, but cleaner SEO) ---
 Disallow: /*?*
