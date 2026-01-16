@@ -36,6 +36,7 @@ class SubscriptionsController < ApplicationController
 
   def cancel
     Rails.logger.info params.to_unsafe_h
+    redirect_to(pricing_path, alert: "You don’t have an active subscription.")
   end
 
   def portal
