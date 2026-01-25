@@ -9,6 +9,7 @@ class PagesController < ApplicationController
   def privacy_policy; end
 
   def support
-    @support_request = SupportRequest.new(email: current_user&.email)
+    email = current_user&.email || params.dig(:support_request, :email)
+    @support_request = SupportRequest.new(email:)
   end
 end

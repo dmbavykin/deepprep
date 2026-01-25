@@ -1,0 +1,20 @@
+<p>Hey <%= @user.name.presence || "there" %> —</p>
+
+<p>
+  I noticed you tried DeepPrep recently (thank you 🙏).
+  I’m trying to understand what worked well and what felt confusing or missing.
+</p>
+
+<p>
+  You can use this short form:
+  <a href="<%= @support_url %>"><%= @support_url %></a>
+</p>
+
+<p><strong>What would be really nice to hear back from you:</strong></p>
+<ul>
+  <li>What were you hoping DeepPrep would do for you?</li>
+  <li>What did you like?</li>
+  <li>What didn’t work well / what stopped you from upgrading?</li>
+</ul>
+
+<p>Thanks a lot,<br/>DeepPrep team</p>
