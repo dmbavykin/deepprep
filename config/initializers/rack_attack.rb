@@ -1,3 +1,18 @@
+require "ipaddr"
+
+class Rack::Attack::Request
+  def rate_limit_ip
+    return ip if ENV["RAILWAY_ENVIRONMENT_ID"].to_s.empty?
+
+    railway_ip = get_header("HTTP_X_REAL_IP").to_s.strip
+    return ip if railway_ip.empty? || railway_ip.include?(",") || railway_ip.include?("/")
+
+    IPAddr.new(railway_ip).to_s
+  rescue IPAddr::InvalidAddressError
+    ip
+  end
+end
+
 class Rack::Attack
   # ##--------------------------------------
   ### 1. Safelist: allow known safe bots
@@ -36,7 +51,7 @@ class Rack::Attack
 
   throttle("logins/ip", limit: 10, period: 60.seconds) do |req|
     if req.path == "/users/sign_in" && req.post?
-      req.ip
+      req.rate_limit_ip
     end
   end
 
@@ -47,7 +62,7 @@ class Rack::Attack
 
   throttle("signups/ip", limit: 5, period: 1.minute) do |req|
     if req.path == "/users" && req.post?
-      req.ip
+      req.rate_limit_ip
     end
   end
 
@@ -57,7 +72,7 @@ class Rack::Attack
   # ##--------------------------------------
 
   throttle("req/ip", limit: 120, period: 1.minute) do |req|
-    req.ip
+    req.rate_limit_ip
   end
 
 
@@ -87,7 +102,7 @@ end
 
 Rack::Attack.blocklist("fail2ban-pentesters") do |req|
   Rack::Attack::Fail2Ban.filter(
-    "pentesters-#{req.ip}",
+    "pentesters-#{req.rate_limit_ip}",
     maxretry: 3,
     findtime: 10.minutes,
     bantime: 60.minutes
@@ -117,9 +132,10 @@ ActiveSupport::Notifications.subscribe("rack.attack") do |name, start, finish, i
 
   Rails.logger.warn(
     "[Rack::Attack] " \
-      "EVENT=#{payload[:match_type]} " \
-      "FILTER=#{payload[:match_discriminator]} " \
-      "IP=#{req.ip} " \
+      "EVENT=#{req.env["rack.attack.match_type"]} " \
+      "FILTER=#{req.env["rack.attack.matched"]} " \
+      "IP=#{req.rate_limit_ip} " \
+      "PROXY_IP=#{req.ip} " \
       "METHOD=#{req.request_method} " \
       "PATH=#{req.path} " \
       "UA=#{req.user_agent}"
